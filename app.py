@@ -751,12 +751,10 @@ def main():
                 if st.button(f"📋 {section_name}", use_container_width=True):
                     st.session_state.selected_section = section_name
 
-        # Documentation and info buttons at the bottom
+        # Documentation button at the bottom
         st.markdown('<div class="sidebar-header"><h4>📖 Information</h4></div>', unsafe_allow_html=True)
         if st.button("📄 Source Code & Documentation", use_container_width=True):
             st.session_state.show_docs = not st.session_state.get('show_docs', False)
-        if st.button("ℹ️ About SWMM5", use_container_width=True):
-            st.session_state.show_about = not st.session_state.get('show_about', False)
 
     # Main content area
     st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2></div>', unsafe_allow_html=True)
@@ -792,13 +790,8 @@ def main():
         - Sidebar navigation for easy section selection
         - Theme customization with consistent styling
         - Interactive elements with hover effects and animations
-        """)
-        st.markdown("---")
 
-    # Show about information if toggled
-    if st.session_state.get('show_about', False):
-        st.markdown("### 📖 About SWMM5")
-        st.markdown("""
+        ### 📖 About SWMM5:
         **SWMM5** refers to the Storm Water Management Model version 5, a free, open-source software tool developed by the U.S. Environmental Protection Agency (EPA) for simulating hydrology, hydraulics, and water quality in urban stormwater, wastewater, and combined sewer systems. It uses text-based input files with the .inp extension to define model components, such as subcatchments, junctions, conduits, pumps, and simulation options. These .inp files are structured into sections (e.g., [OPTIONS], [SUBCATCHMENTS], [CONDUITS]) with data organized in columns for parameters like area, slope, or flow rates.
 
         A **"SWMM5 .inp File Viewer"** is a tool or application designed to open, parse, and display the contents of these .inp files in a user-friendly way, often breaking down the sections into readable tables, grids, or column-based views for easier inspection, editing, or analysis without running the full simulation.
@@ -806,12 +799,6 @@ def main():
         The phrase **"(ala InfoSWMM)"** means "in the style of" or "similar to" InfoSWMM. InfoSWMM is a commercial GIS-integrated extension of SWMM5 (now part of Autodesk's portfolio after acquiring Innovyze), which provides a graphical user interface (GUI) for viewing and managing SWMM5 models. It allows users to visualize .inp file data in tabular formats, with features like column sorting, filtering, and mapping integration—making it more accessible than editing raw text files in a basic editor.
 
         Overall, **"SWMM5 .inp File Viewer (ala InfoSWMM)"** describes a viewer app or feature that mimics InfoSWMM's intuitive, column-oriented display of SWMM5 input data, likely for tasks like reviewing model setups or extracting specific sections without needing the full InfoSWMM software.
-        
-        ### 🚀 Application Features:
-        - **📊 Interactive Grids**: Enhanced data viewing with sortable, filterable tables
-        - **📈 Statistical Analysis**: Built-in tools for numeric data analysis
-        - **🎨 Multiple Themes**: Professional styling options including university themes
-        - **📁 File Validation**: Support for .inp and .txt files up to 25MB
         """)
         st.markdown("---")
 
