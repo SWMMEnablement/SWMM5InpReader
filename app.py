@@ -761,7 +761,7 @@ def main():
         
         # File uploader
         uploaded_file = st.file_uploader(
-            "Upload SWMM5 .inp file",
+            "",
             type=['inp', 'txt'],
             help="Upload a SWMM5 .inp file or text file (max 25MB)"
         )
