@@ -533,9 +533,13 @@ def apply_theme(theme_name):
         background-color: rgba(255,255,255,0.05) !important;
     }}
     
-    /* Ensure general text visibility */
-    .stMarkdown, p, div, label {{
-         color: white !important;
+    /* Main content text should be black */
+    .stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6 {{
+         color: black !important;
+    }}
+    
+    .stMarkdown li, .stMarkdown strong {{
+         color: black !important;
     }}
 
     </style>
