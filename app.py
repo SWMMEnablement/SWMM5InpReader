@@ -814,9 +814,9 @@ def main():
                     st.session_state.selected_section = section_name
 
         # Documentation button at the bottom
-        st.markdown('<div class="sidebar-header"><h4>📖 Information</h4></div>', unsafe_allow_html=True)
-        if st.button("📄 Source Code & Documentation", use_container_width=True):
-            st.session_state.show_docs = not st.session_state.get('show_docs', False)
+        # Hidden - keep source code functionality without visible button
+        # if st.button("📄 Source Code & Documentation", use_container_width=True):
+        #     st.session_state.show_docs = not st.session_state.get('show_docs', False)
 
     # Main content area
     st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2></div>', unsafe_allow_html=True)
