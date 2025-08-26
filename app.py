@@ -332,36 +332,51 @@ def apply_theme(theme_name):
         font-weight: 600 !important;
     }}
     
-    /* AgGrid comprehensive theme styling */
-    .ag-theme-streamlit {{
+    /* Force AgGrid theme styling with higher specificity */
+    .ag-theme-streamlit,
+    .ag-theme-streamlit .ag-root,
+    .ag-theme-streamlit .ag-root-wrapper {{
         --ag-background-color: {theme['background']} !important;
         --ag-header-background-color: {theme['primary']} !important;
         --ag-header-foreground-color: white !important;
         --ag-border-color: {theme['secondary']} !important;
         --ag-row-hover-color: {theme['accent']} !important;
         --ag-odd-row-background-color: {theme['background']} !important;
-        --ag-even-row-background-color: rgba(255,255,255,0.1) !important;
+        --ag-even-row-background-color: {theme['background']} !important;
         --ag-selected-row-background-color: {theme['accent']} !important;
         --ag-checkbox-checked-color: {theme['primary']} !important;
         --ag-range-selection-background-color: {theme['accent']} !important;
+        --ag-foreground-color: {theme['text']} !important;
+        --ag-data-color: {theme['text']} !important;
+        background-color: {theme['background']} !important;
     }}
     
-    .ag-root-wrapper {{
+    .ag-root-wrapper,
+    .ag-root,
+    .ag-body-viewport,
+    .ag-center-cols-viewport {{
         border: 2px solid {theme['primary']} !important;
         border-radius: 8px !important;
         background-color: {theme['background']} !important;
     }}
     
-    /* Grid cell styling */
+    /* Force grid cell and row styling */
+    .ag-theme-streamlit .ag-cell,
     .ag-cell {{
         color: {theme['text']} !important;
+        background-color: {theme['background']} !important;
         border-right: 1px solid {theme['secondary']} !important;
     }}
     
-    /* Grid row styling */
+    .ag-theme-streamlit .ag-row,
     .ag-row {{
         background-color: {theme['background']} !important;
         border-bottom: 1px solid {theme['secondary']} !important;
+    }}
+    
+    .ag-theme-streamlit .ag-row:nth-child(even),
+    .ag-row:nth-child(even) {{
+        background-color: {theme['background']} !important;
     }}
     
     .ag-row:hover {{
