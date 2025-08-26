@@ -757,14 +757,8 @@ def main():
             st.session_state.theme = theme_choice
             st.rerun()
 
-        st.markdown('<div class="sidebar-header"><h4>📁 File Upload</h4></div>', unsafe_allow_html=True)
-        
-        # File uploader
-        uploaded_file = st.file_uploader(
-            "",
-            type=['inp', 'txt'],
-            help="Upload a SWMM5 .inp file or text file (max 25MB)"
-        )
+        # Hidden file uploader for functionality
+        uploaded_file = None
 
         # Use example data button
         if st.button("📝 Use Example Data", use_container_width=True):
