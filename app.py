@@ -264,18 +264,83 @@ def apply_theme(theme_name):
         font-weight: 600 !important;
     }}
     
-    /* AgGrid additional styling for better theme integration */
+    /* AgGrid comprehensive theme styling */
     .ag-theme-streamlit {{
         --ag-background-color: {theme['background']} !important;
         --ag-header-background-color: {theme['primary']} !important;
         --ag-header-foreground-color: white !important;
         --ag-border-color: {theme['secondary']} !important;
         --ag-row-hover-color: {theme['accent']} !important;
+        --ag-odd-row-background-color: {theme['background']} !important;
+        --ag-even-row-background-color: rgba(255,255,255,0.1) !important;
+        --ag-selected-row-background-color: {theme['accent']} !important;
+        --ag-checkbox-checked-color: {theme['primary']} !important;
+        --ag-range-selection-background-color: {theme['accent']} !important;
     }}
     
     .ag-root-wrapper {{
         border: 2px solid {theme['primary']} !important;
         border-radius: 8px !important;
+        background-color: {theme['background']} !important;
+    }}
+    
+    /* Grid cell styling */
+    .ag-cell {{
+        color: {theme['text']} !important;
+        border-right: 1px solid {theme['secondary']} !important;
+    }}
+    
+    /* Grid row styling */
+    .ag-row {{
+        background-color: {theme['background']} !important;
+        border-bottom: 1px solid {theme['secondary']} !important;
+    }}
+    
+    .ag-row:hover {{
+        background-color: {theme['accent']} !important;
+    }}
+    
+    .ag-row-selected {{
+        background-color: {theme['accent']} !important;
+    }}
+    
+    /* Pagination styling */
+    .ag-paging-panel {{
+        background-color: {theme['primary']} !important;
+        color: white !important;
+        border-top: 2px solid {theme['secondary']} !important;
+    }}
+    
+    .ag-paging-button {{
+        background-color: {theme['secondary']} !important;
+        color: white !important;
+        border: 1px solid {theme['accent']} !important;
+    }}
+    
+    .ag-paging-button:hover {{
+        background-color: {theme['accent']} !important;
+    }}
+    
+    /* Filter styling */
+    .ag-filter {{
+        background-color: {theme['background']} !important;
+        border: 2px solid {theme['primary']} !important;
+        color: {theme['text']} !important;
+    }}
+    
+    .ag-filter-header-container {{
+        background-color: {theme['primary']} !important;
+        color: white !important;
+    }}
+    
+    /* Checkbox styling */
+    .ag-checkbox-input-wrapper {{
+        background-color: {theme['primary']} !important;
+        border: 2px solid {theme['secondary']} !important;
+    }}
+    
+    .ag-checkbox-input-wrapper.ag-checked {{
+        background-color: {theme['accent']} !important;
     }}
     
     /* Ensure general text visibility */
