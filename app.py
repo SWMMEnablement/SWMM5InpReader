@@ -218,7 +218,7 @@ def apply_theme(theme_name):
         background-color: {theme['accent']} !important;
     }}
     
-    /* Selectbox and Dropdown Styling */
+    /* Selectbox and Dropdown Styling - Always yellow or white text */
     .stSelectbox > div > div {{
         background-color: {theme['primary']} !important;
         color: yellow !important;
@@ -228,6 +228,10 @@ def apply_theme(theme_name):
     
     .stSelectbox > div > div > div {{
         background-color: {theme['primary']} !important;
+        color: yellow !important;
+    }}
+    
+    .stSelectbox > div > div > div > div {{
         color: yellow !important;
     }}
     
@@ -241,6 +245,10 @@ def apply_theme(theme_name):
         background-color: {theme['primary']} !important;
         color: yellow !important;
         border: 2px solid {theme['secondary']} !important;
+    }}
+    
+    .stSelectbox > div > div[data-baseweb="select"] > div > div {{
+        color: yellow !important;
     }}
     
     /* Style dropdown when expanded */
@@ -257,7 +265,29 @@ def apply_theme(theme_name):
     
     div[data-baseweb="menu"] li:hover {{
         background-color: {theme['secondary']} !important;
+        color: white !important;
+    }}
+    
+    /* Force yellow text on all selectbox elements */
+    .stSelectbox div[role="combobox"] {{
         color: yellow !important;
+    }}
+    
+    .stSelectbox div[role="combobox"] > div {{
+        color: yellow !important;
+    }}
+    
+    .stSelectbox div[data-baseweb="select"] * {{
+        color: yellow !important;
+    }}
+    
+    /* Menu items with yellow text */
+    div[data-baseweb="menu"] li div {{
+        color: yellow !important;
+    }}
+    
+    div[data-baseweb="menu"] li:hover div {{
+        color: white !important;
     }}
     
     /* File uploader styling */
