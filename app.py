@@ -928,7 +928,7 @@ def main():
         """)
         st.markdown("---")
 
-    if not st.session_state.sections_data:
+    if not st.session_state.get('sections_data') or len(st.session_state.sections_data) == 0:
         st.info("👆 Please upload a SWMM5 .inp file or use the example data to get started.")
         
         st.markdown("### 📖 About This Application")
