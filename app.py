@@ -200,6 +200,74 @@ def apply_theme(theme_name):
         background-color: {theme['accent']} !important;
     }}
     
+    /* Selectbox and Dropdown Styling */
+    .stSelectbox > div > div {{
+        background-color: {theme['primary']} !important;
+        color: white !important;
+        border: 2px solid {theme['secondary']} !important;
+        border-radius: 8px !important;
+    }}
+    
+    .stSelectbox > div > div > div {{
+        background-color: {theme['primary']} !important;
+        color: white !important;
+    }}
+    
+    .stSelectbox label {{
+        color: {theme['text']} !important;
+        font-weight: 600 !important;
+    }}
+    
+    /* Dropdown options styling */
+    .stSelectbox > div > div[data-baseweb="select"] > div {{
+        background-color: {theme['primary']} !important;
+        color: white !important;
+        border: 2px solid {theme['secondary']} !important;
+    }}
+    
+    /* Style dropdown when expanded */
+    div[data-baseweb="menu"] {{
+        background-color: {theme['primary']} !important;
+        border: 2px solid {theme['secondary']} !important;
+        border-radius: 8px !important;
+    }}
+    
+    div[data-baseweb="menu"] li {{
+        background-color: {theme['primary']} !important;
+        color: white !important;
+    }}
+    
+    div[data-baseweb="menu"] li:hover {{
+        background-color: {theme['secondary']} !important;
+        color: white !important;
+    }}
+    
+    /* File uploader styling */
+    .stFileUploader > div {{
+        background-color: {theme['background']} !important;
+        border: 2px solid {theme['primary']} !important;
+        border-radius: 8px !important;
+    }}
+    
+    .stFileUploader label {{
+        color: {theme['text']} !important;
+        font-weight: 600 !important;
+    }}
+    
+    /* AgGrid additional styling for better theme integration */
+    .ag-theme-streamlit {{
+        --ag-background-color: {theme['background']} !important;
+        --ag-header-background-color: {theme['primary']} !important;
+        --ag-header-foreground-color: white !important;
+        --ag-border-color: {theme['secondary']} !important;
+        --ag-row-hover-color: {theme['accent']} !important;
+    }}
+    
+    .ag-root-wrapper {{
+        border: 2px solid {theme['primary']} !important;
+        border-radius: 8px !important;
+    }}
+    
     /* Ensure general text visibility */
     .stMarkdown, p, div, label {{
          color: {theme['text']} !important;
