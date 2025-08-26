@@ -93,6 +93,16 @@ def apply_theme(theme_name):
         background-color: {theme['background']};
         color: {theme['text']};
     }}
+    
+    /* Remove top header/toolbar border */
+    .stAppHeader {{
+        display: none !important;
+    }}
+    
+    /* Remove top padding/margin */
+    .main .block-container {{
+        padding-top: 1rem !important;
+    }}
 
     /* Sidebar styling (Left Container) */
     section[data-testid="stSidebar"] {{
