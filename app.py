@@ -290,6 +290,37 @@ def apply_theme(theme_name):
         color: white !important;
     }}
     
+    /* Additional selectbox styling for all picker menus */
+    div[data-baseweb="select"] {{
+        color: yellow !important;
+    }}
+    
+    div[data-baseweb="select"] span {{
+        color: yellow !important;
+    }}
+    
+    div[data-baseweb="select"] div {{
+        color: yellow !important;
+    }}
+    
+    /* Target specific select elements */
+    .stSelectbox select {{
+        color: yellow !important;
+    }}
+    
+    /* Override any inherited text colors for selectbox content */
+    .stSelectbox * {{
+        color: yellow !important;
+    }}
+    
+    .stSelectbox div[role="button"] {{
+        color: yellow !important;
+    }}
+    
+    .stSelectbox div[role="button"] * {{
+        color: yellow !important;
+    }}
+    
     /* File uploader styling */
     .stFileUploader > div {{
         background-color: {theme['background']} !important;
