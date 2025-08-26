@@ -212,7 +212,7 @@ def apply_theme(theme_name):
         box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
     }}
     .ag-menu-option {{
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     .ag-menu-option:hover {{
         background-color: {theme['accent']} !important;
@@ -328,7 +328,7 @@ def apply_theme(theme_name):
     }}
     
     .stFileUploader label {{
-        color: {theme['text']} !important;
+        color: white !important;
         font-weight: 600 !important;
     }}
     
@@ -347,18 +347,18 @@ def apply_theme(theme_name):
         --ag-selected-row-background-color: {theme['accent']} !important;
         --ag-checkbox-checked-color: {theme['primary']} !important;
         --ag-range-selection-background-color: {theme['accent']} !important;
-        --ag-foreground-color: {theme['text']} !important;
-        --ag-data-color: {theme['text']} !important;
+        --ag-foreground-color: white !important;
+        --ag-data-color: white !important;
         --ag-cell-horizontal-border: 1px solid {theme['secondary']} !important;
         --ag-row-border-color: {theme['secondary']} !important;
         background-color: {theme['background']} !important;
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     
     /* Override any default ag-grid styling */
     div[class*="ag-"] {{
         background-color: {theme['background']} !important;
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     
     .ag-root-wrapper,
@@ -370,7 +370,7 @@ def apply_theme(theme_name):
         border: 2px solid {theme['primary']} !important;
         border-radius: 8px !important;
         background-color: {theme['background']} !important;
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     
     /* Force all grid headers */
@@ -390,7 +390,7 @@ def apply_theme(theme_name):
     .ag-theme-streamlit .ag-cell,
     .ag-cell,
     div[class*="ag-cell"] {{
-        color: {theme['text']} !important;
+        color: white !important;
         background-color: {theme['background']} !important;
         border-right: 1px solid {theme['secondary']} !important;
         border-bottom: 1px solid {theme['secondary']} !important;
@@ -401,7 +401,7 @@ def apply_theme(theme_name):
     div[class*="ag-row"] {{
         background-color: {theme['background']} !important;
         border-bottom: 1px solid {theme['secondary']} !important;
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     
     .ag-theme-streamlit .ag-row:nth-child(even),
@@ -451,7 +451,7 @@ def apply_theme(theme_name):
     .ag-popup {{
         background-color: {theme['background']} !important;
         border: 2px solid {theme['primary']} !important;
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     
     .ag-filter-header-container {{
@@ -477,7 +477,7 @@ def apply_theme(theme_name):
     .ag-tool-panel {{
         background-color: {theme['background']} !important;
         border-left: 2px solid {theme['primary']} !important;
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     
     /* Sort indicators */
@@ -496,7 +496,7 @@ def apply_theme(theme_name):
     /* Override Streamlit's default ag-grid styling */
     .stDataFrame div[class*="ag-"] {{
         background-color: {theme['background']} !important;
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     
     /* Streamlit dataframe styling when AgGrid is not available */
@@ -511,7 +511,7 @@ def apply_theme(theme_name):
     
     .stDataFrame table {{
         background-color: {theme['background']} !important;
-        color: {theme['text']} !important;
+        color: white !important;
     }}
     
     .stDataFrame thead th {{
@@ -521,7 +521,7 @@ def apply_theme(theme_name):
     }}
     
     .stDataFrame tbody td {{
-        color: {theme['text']} !important;
+        color: white !important;
         border-right: 1px solid {theme['secondary']} !important;
     }}
     
@@ -535,7 +535,7 @@ def apply_theme(theme_name):
     
     /* Ensure general text visibility */
     .stMarkdown, p, div, label {{
-         color: {theme['text']} !important;
+         color: white !important;
     }}
 
     </style>
