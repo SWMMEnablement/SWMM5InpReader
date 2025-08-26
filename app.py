@@ -196,9 +196,10 @@ def apply_theme(theme_name):
         margin: 0.8rem 0;
     }}
     .section-header h3 {{
-        color: white !important;
+        color: #FFD700 !important;
         margin: 0 !important;
         font-size: 1.2rem !important;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important;
     }}
 
     /* AgGrid Header Styling - Crucial for visibility */
