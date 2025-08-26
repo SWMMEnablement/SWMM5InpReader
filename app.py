@@ -236,9 +236,15 @@ def apply_theme(theme_name):
     }}
     
     .stSelectbox label {{
-        color: {theme['primary']} !important;
+        background: {theme['gradient']} !important;
+        border-radius: 10px !important;
+        padding: 12px 16px !important;
+        margin: 15px 0 8px 0 !important;
+        color: white !important;
         font-weight: 600 !important;
-        font-size: 1.1rem !important;
+        font-size: 1rem !important;
+        text-align: center !important;
+        display: block !important;
     }}
     
     /* Dropdown options styling */
