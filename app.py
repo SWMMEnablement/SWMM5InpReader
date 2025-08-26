@@ -1011,7 +1011,10 @@ def main():
             st.markdown("### 📋 Section Overview")
             
             for section_name, df in st.session_state.sections_data.items():
-                with st.expander(f"📊 {section_name} ({len(df)} rows)", expanded=False):
+                # Always show section name and row count
+                st.markdown(f"### 📊 {section_name} ({len(df)} rows)")
+                
+                with st.expander("View Section Details", expanded=False):
                     if not df.empty:
                         st.markdown(f"**Columns:** {', '.join(df.columns.tolist())}")
                         st.dataframe(df.head(5), use_container_width=True)
