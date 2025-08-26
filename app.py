@@ -411,6 +411,40 @@ def apply_theme(theme_name):
         background-color: {theme['accent']} !important;
     }}
     
+    /* Streamlit dataframe styling when AgGrid is not available */
+    .stDataFrame {{
+        border: 2px solid {theme['primary']} !important;
+        border-radius: 8px !important;
+    }}
+    
+    .stDataFrame > div {{
+        background-color: {theme['background']} !important;
+    }}
+    
+    .stDataFrame table {{
+        background-color: {theme['background']} !important;
+        color: {theme['text']} !important;
+    }}
+    
+    .stDataFrame thead th {{
+        background-color: {theme['primary']} !important;
+        color: white !important;
+        border-bottom: 2px solid {theme['secondary']} !important;
+    }}
+    
+    .stDataFrame tbody td {{
+        color: {theme['text']} !important;
+        border-right: 1px solid {theme['secondary']} !important;
+    }}
+    
+    .stDataFrame tbody tr:hover {{
+        background-color: {theme['accent']} !important;
+    }}
+    
+    .stDataFrame tbody tr:nth-child(even) {{
+        background-color: rgba(255,255,255,0.05) !important;
+    }}
+    
     /* Ensure general text visibility */
     .stMarkdown, p, div, label {{
          color: {theme['text']} !important;
