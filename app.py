@@ -66,7 +66,8 @@ THEMES = {
         "secondary": "#0021A5",
         "accent": "#FFB366",
         "background": "#FFF9F5",
-        "text": "#1a1a1a",
+        "text": "#000000",
+        "button_text": "#FFFFFF",
         "gradient": "linear-gradient(135deg, #FF6600 0%, #0021A5 100%)"
     },
     "Dark Mode": {
@@ -75,6 +76,7 @@ THEMES = {
         "accent": "#03dac6",
         "background": "#121212",
         "text": "#ffffff",
+        "button_text": "#000000",
         "gradient": "linear-gradient(135deg, #bb86fc 0%, #3700b3 100%)"
     },
     "Oregon State University": {
@@ -82,7 +84,8 @@ THEMES = {
         "secondary": "#000000",
         "accent": "#FF8C42",
         "background": "#FFF8F5",
-        "text": "#2D2D2D",
+        "text": "#000000",
+        "button_text": "#FFFFFF",
         "gradient": "linear-gradient(135deg, #DC4405 0%, #000000 100%)"
     },
 }
@@ -347,8 +350,8 @@ def apply_theme(theme_name):
         --ag-selected-row-background-color: {theme['accent']} !important;
         --ag-checkbox-checked-color: {theme['primary']} !important;
         --ag-range-selection-background-color: {theme['accent']} !important;
-        --ag-foreground-color: white !important;
-        --ag-data-color: white !important;
+        --ag-foreground-color: {theme['text']} !important;
+        --ag-data-color: {theme['text']} !important;
         --ag-cell-horizontal-border: 1px solid {theme['secondary']} !important;
         --ag-row-border-color: {theme['secondary']} !important;
         background-color: {theme['background']} !important;
@@ -373,7 +376,7 @@ def apply_theme(theme_name):
         color: white !important;
     }}
     
-    /* Force all grid headers */
+    /* Force all grid headers with proper contrast */
     .ag-header,
     .ag-header-viewport,
     .ag-header-container,
@@ -382,15 +385,15 @@ def apply_theme(theme_name):
     .ag-header-cell-label,
     .ag-header-cell-text {{
         background-color: {theme['primary']} !important;
-        color: white !important;
+        color: {theme.get('button_text', 'white')} !important;
         border-color: {theme['secondary']} !important;
     }}
     
-    /* Force grid cell and row styling with higher specificity */
+    /* Force grid cell and row styling with proper contrast */
     .ag-theme-streamlit .ag-cell,
     .ag-cell,
     div[class*="ag-cell"] {{
-        color: white !important;
+        color: {theme['text']} !important;
         background-color: {theme['background']} !important;
         border-right: 1px solid {theme['secondary']} !important;
         border-bottom: 1px solid {theme['secondary']} !important;
