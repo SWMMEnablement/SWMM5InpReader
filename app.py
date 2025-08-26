@@ -33,6 +33,7 @@ except Exception as e:
     import sys
     if "has already been set" not in str(e):
         print(f"Warning: Page configuration error: {e}", file=sys.stderr)
+    pass
 
 # Theme configurations (Kept from the original code)
 THEMES = {
@@ -343,7 +344,7 @@ def calculate_stats_for_column(df, column_name, stat_type):
 
     # Attempt numeric conversion
     series = pd.to_numeric(df[column_name], errors='coerce')
-    is_numeric = not series.isnull().all()
+    is_numeric = not pd.isnull(series).all() if hasattr(pd.isnull(series), 'all') else False
 
     # Check if the column has numeric data for specific stats
     if not is_numeric and stat_type != 'summary':
@@ -354,37 +355,35 @@ def calculate_stats_for_column(df, column_name, stat_type):
     st.markdown("---")
     st.markdown(f"### 📊 Statistics Result for: `{column_name}`")
 
-    if stat_type == 'mean':
-        st.success(f"**Mean**: {series.mean():.4f}")
-    elif stat_type == 'median':
-        st.success(f"**Median**: {series.median():.4f}")
-    elif stat_type == 'std':
-        st.success(f"**Std Dev**: {series.std():.4f}")
-    elif stat_type == 'min':
-        st.success(f"**Min**: {series.min()}")
-    elif stat_type == 'max':
-        st.success(f"**Max**: {series.max()}")
-    elif stat_type == 'summary':
+    if stat_type == 'summary':
         # Comprehensive summary
         st.markdown("##### Basic Info")
         st.markdown(f"**Total Count:** {len(df[column_name])}")
         st.markdown(f"**Unique Values:** {df[column_name].nunique()}")
-        st.markdown(f"**Missing Values:** {df[column_name].isnull().sum()}")
+        st.markdown(f"**Missing Values:** {pd.isnull(df[column_name]).sum()}")
 
         if is_numeric:
             st.markdown("##### Numeric Statistics")
             # Display standard descriptive statistics
-            st.dataframe(series.describe())
+            try:
+                desc_stats = series.describe()
+                st.dataframe(desc_stats)
+            except Exception as e:
+                st.warning(f"Could not generate descriptive statistics: {e}")
             
             st.markdown("##### Distribution (Histogram)")
             try:
                 # Generate and display histogram
-                fig = px.histogram(
-                    x=series.dropna(),
-                    title=f"Distribution of {column_name}",
-                    labels={'x': column_name, 'y': 'Count'}
-                )
-                st.plotly_chart(fig, use_container_width=True)
+                clean_data = series.dropna()
+                if len(clean_data) > 0:
+                    fig = px.histogram(
+                        x=clean_data,
+                        title=f"Distribution of {column_name}",
+                        labels={'x': column_name, 'y': 'Count'}
+                    )
+                    st.plotly_chart(fig, use_container_width=True)
+                else:
+                    st.warning("No data available for histogram")
             except Exception as e:
                 st.warning(f"Could not generate histogram: {e}")
         else:
@@ -392,6 +391,26 @@ def calculate_stats_for_column(df, column_name, stat_type):
             # Display value counts for non-numeric data
             value_counts = df[column_name].value_counts().head(10)
             st.dataframe(value_counts)
+    else:
+        # Handle individual statistics
+        try:
+            if stat_type == 'mean':
+                mean_val = series.mean()
+                st.success(f"**Mean**: {mean_val:.4f}")
+            elif stat_type == 'median':
+                median_val = series.median()
+                st.success(f"**Median**: {median_val:.4f}")
+            elif stat_type == 'std':
+                std_val = series.std()
+                st.success(f"**Std Dev**: {std_val:.4f}")
+            elif stat_type == 'min':
+                min_val = series.min()
+                st.success(f"**Min**: {min_val}")
+            elif stat_type == 'max':
+                max_val = series.max()
+                st.success(f"**Max**: {max_val}")
+        except Exception as e:
+            st.error(f"Error calculating {stat_type}: {e}")
 
 
 def display_data_with_aggrid(df, section_name):
@@ -403,34 +422,40 @@ def display_data_with_aggrid(df, section_name):
 
     try:
         # Configure AgGrid
-        gb = GridOptionsBuilder.from_dataframe(df)
-        gb.configure_pagination(paginationAutoPageSize=True, paginationPageSize=20)
-        gb.configure_side_bar()
-        gb.configure_selection('multiple', use_checkbox=True, groupSelectsChildren=True)
-        gb.configure_default_column(enablePivot=True, enableValue=True, enableRowGroup=True)
-        
-        # Enable filtering and sorting
-        gb.configure_columns(df.columns.tolist(), filterable=True, sorteable=True)
-        
-        grid_options = gb.build()
+        if GridOptionsBuilder is not None:
+            gb = GridOptionsBuilder.from_dataframe(df)
+            gb.configure_pagination(paginationAutoPageSize=True, paginationPageSize=20)
+            gb.configure_side_bar()
+            gb.configure_selection('multiple', use_checkbox=True, groupSelectsChildren=True)
+            gb.configure_default_column(enablePivot=True, enableValue=True, enableRowGroup=True)
+            
+            # Enable filtering and sorting
+            gb.configure_columns(df.columns.tolist(), filterable=True, sorteable=True)
+            
+            grid_options = gb.build()
 
-        # Display AgGrid
+            # Display AgGrid
+            st.markdown(f"<div class='section-header'><h3>📋 {section_name} Data</h3></div>", unsafe_allow_html=True)
+            
+            if DataReturnMode is not None and GridUpdateMode is not None:
+                grid_response = AgGrid(
+                    df,
+                    gridOptions=grid_options,
+                    data_return_mode=DataReturnMode.AS_INPUT,
+                    update_mode=GridUpdateMode.MODEL_CHANGED,
+                    fit_columns_on_grid_load=False,
+                    theme='streamlit',
+                    enable_enterprise_modules=True,
+                    height=400,
+                    width='100%',
+                    reload_data=True
+                )
+                return grid_response
+        
+        # Fallback to regular dataframe
         st.markdown(f"<div class='section-header'><h3>📋 {section_name} Data</h3></div>", unsafe_allow_html=True)
-        
-        grid_response = AgGrid(
-            df,
-            gridOptions=grid_options,
-            data_return_mode=DataReturnMode.AS_INPUT,
-            update_mode=GridUpdateMode.MODEL_CHANGED,
-            fit_columns_on_grid_load=False,
-            theme='streamlit',
-            enable_enterprise_modules=True,
-            height=400,
-            width='100%',
-            reload_data=True
-        )
-
-        return grid_response
+        st.dataframe(df, use_container_width=True)
+        return None
 
     except Exception as e:
         st.error(f"Error displaying AgGrid: {e}")
