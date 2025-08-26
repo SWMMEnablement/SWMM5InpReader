@@ -236,8 +236,9 @@ def apply_theme(theme_name):
     }}
     
     .stSelectbox label {{
-        color: {theme['text']} !important;
+        color: {theme['primary']} !important;
         font-weight: 600 !important;
+        font-size: 1.1rem !important;
     }}
     
     /* Dropdown options styling */
