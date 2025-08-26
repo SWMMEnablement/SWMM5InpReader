@@ -813,6 +813,14 @@ def main():
         
         st.markdown("### 📖 About This Application")
         st.markdown("""
+        This application provides an enhanced viewer for SWMM5 (Storm Water Management Model) .inp files with the following features:
+
+        - **🚀 Fast Parsing**: Optimized Pandas-based parser for large files
+        - **📊 Interactive Grids**: Enhanced data viewing with AgGrid
+        - **📈 Statistical Analysis**: Built-in tools for numeric data analysis
+        - **🎨 Multiple Themes**: Professional styling options
+        - **📁 File Validation**: Support for .inp and .txt files up to 25MB
+        
         **SWMM5** refers to the Storm Water Management Model version 5, a free, open-source software tool developed by the U.S. Environmental Protection Agency (EPA) for simulating hydrology, hydraulics, and water quality in urban stormwater, wastewater, and combined sewer systems. It uses text-based input files with the .inp extension to define model components, such as subcatchments, junctions, conduits, pumps, and simulation options. These .inp files are structured into sections (e.g., [OPTIONS], [SUBCATCHMENTS], [CONDUITS]) with data organized in columns for parameters like area, slope, or flow rates.
 
         A **"SWMM5 .inp File Viewer"** is a tool or application designed to open, parse, and display the contents of these .inp files in a user-friendly way, often breaking down the sections into readable tables, grids, or column-based views for easier inspection, editing, or analysis without running the full simulation.
