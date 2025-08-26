@@ -332,10 +332,11 @@ def apply_theme(theme_name):
         font-weight: 600 !important;
     }}
     
-    /* Force AgGrid theme styling with higher specificity */
+    /* Force AgGrid theme styling with maximum specificity */
     .ag-theme-streamlit,
     .ag-theme-streamlit .ag-root,
-    .ag-theme-streamlit .ag-root-wrapper {{
+    .ag-theme-streamlit .ag-root-wrapper,
+    div[class*="ag-theme"] {{
         --ag-background-color: {theme['background']} !important;
         --ag-header-background-color: {theme['primary']} !important;
         --ag-header-foreground-color: white !important;
@@ -348,53 +349,93 @@ def apply_theme(theme_name):
         --ag-range-selection-background-color: {theme['accent']} !important;
         --ag-foreground-color: {theme['text']} !important;
         --ag-data-color: {theme['text']} !important;
+        --ag-cell-horizontal-border: 1px solid {theme['secondary']} !important;
+        --ag-row-border-color: {theme['secondary']} !important;
         background-color: {theme['background']} !important;
+        color: {theme['text']} !important;
+    }}
+    
+    /* Override any default ag-grid styling */
+    div[class*="ag-"] {{
+        background-color: {theme['background']} !important;
+        color: {theme['text']} !important;
     }}
     
     .ag-root-wrapper,
     .ag-root,
     .ag-body-viewport,
-    .ag-center-cols-viewport {{
+    .ag-center-cols-viewport,
+    .ag-body-horizontal-scroll-viewport,
+    .ag-body-vertical-scroll-viewport {{
         border: 2px solid {theme['primary']} !important;
         border-radius: 8px !important;
         background-color: {theme['background']} !important;
+        color: {theme['text']} !important;
     }}
     
-    /* Force grid cell and row styling */
+    /* Force all grid headers */
+    .ag-header,
+    .ag-header-viewport,
+    .ag-header-container,
+    .ag-header-row,
+    .ag-header-cell,
+    .ag-header-cell-label,
+    .ag-header-cell-text {{
+        background-color: {theme['primary']} !important;
+        color: white !important;
+        border-color: {theme['secondary']} !important;
+    }}
+    
+    /* Force grid cell and row styling with higher specificity */
     .ag-theme-streamlit .ag-cell,
-    .ag-cell {{
+    .ag-cell,
+    div[class*="ag-cell"] {{
         color: {theme['text']} !important;
         background-color: {theme['background']} !important;
         border-right: 1px solid {theme['secondary']} !important;
-    }}
-    
-    .ag-theme-streamlit .ag-row,
-    .ag-row {{
-        background-color: {theme['background']} !important;
         border-bottom: 1px solid {theme['secondary']} !important;
     }}
     
+    .ag-theme-streamlit .ag-row,
+    .ag-row,
+    div[class*="ag-row"] {{
+        background-color: {theme['background']} !important;
+        border-bottom: 1px solid {theme['secondary']} !important;
+        color: {theme['text']} !important;
+    }}
+    
     .ag-theme-streamlit .ag-row:nth-child(even),
-    .ag-row:nth-child(even) {{
+    .ag-row:nth-child(even),
+    .ag-row-even {{
         background-color: {theme['background']} !important;
     }}
     
-    .ag-row:hover {{
+    .ag-theme-streamlit .ag-row:nth-child(odd),
+    .ag-row:nth-child(odd),
+    .ag-row-odd {{
+        background-color: {theme['background']} !important;
+    }}
+    
+    .ag-row:hover,
+    .ag-row-hover {{
         background-color: {theme['accent']} !important;
     }}
     
-    .ag-row-selected {{
+    .ag-row-selected,
+    .ag-row.ag-row-selected {{
         background-color: {theme['accent']} !important;
     }}
     
     /* Pagination styling */
-    .ag-paging-panel {{
+    .ag-paging-panel,
+    .ag-paging-row-summary-panel {{
         background-color: {theme['primary']} !important;
         color: white !important;
         border-top: 2px solid {theme['secondary']} !important;
     }}
     
-    .ag-paging-button {{
+    .ag-paging-button,
+    .ag-paging-button span {{
         background-color: {theme['secondary']} !important;
         color: white !important;
         border: 1px solid {theme['accent']} !important;
@@ -404,8 +445,10 @@ def apply_theme(theme_name):
         background-color: {theme['accent']} !important;
     }}
     
-    /* Filter styling */
-    .ag-filter {{
+    /* Filter and menu styling */
+    .ag-filter,
+    .ag-menu,
+    .ag-popup {{
         background-color: {theme['background']} !important;
         border: 2px solid {theme['primary']} !important;
         color: {theme['text']} !important;
@@ -416,14 +459,44 @@ def apply_theme(theme_name):
         color: white !important;
     }}
     
-    /* Checkbox styling */
-    .ag-checkbox-input-wrapper {{
-        background-color: {theme['primary']} !important;
+    /* Checkbox and selection styling */
+    .ag-checkbox-input-wrapper,
+    .ag-checkbox-input {{
+        background-color: {theme['background']} !important;
         border: 2px solid {theme['secondary']} !important;
     }}
     
-    .ag-checkbox-input-wrapper.ag-checked {{
-        background-color: {theme['accent']} !important;
+    .ag-checkbox-input-wrapper.ag-checked,
+    .ag-checkbox-input:checked {{
+        background-color: {theme['primary']} !important;
+        border-color: {theme['primary']} !important;
+    }}
+    
+    /* Side bar and tool panel styling */
+    .ag-side-bar,
+    .ag-tool-panel {{
+        background-color: {theme['background']} !important;
+        border-left: 2px solid {theme['primary']} !important;
+        color: {theme['text']} !important;
+    }}
+    
+    /* Sort indicators */
+    .ag-header-cell-sorted-asc,
+    .ag-header-cell-sorted-desc {{
+        background-color: {theme['secondary']} !important;
+    }}
+    
+    /* Force text color in all ag-grid elements */
+    div[class*="ag-"] span,
+    div[class*="ag-"] div,
+    div[class*="ag-"] {{
+        color: inherit !important;
+    }}
+    
+    /* Override Streamlit's default ag-grid styling */
+    .stDataFrame div[class*="ag-"] {{
+        background-color: {theme['background']} !important;
+        color: {theme['text']} !important;
     }}
     
     /* Streamlit dataframe styling when AgGrid is not available */
