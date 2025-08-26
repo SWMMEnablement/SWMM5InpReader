@@ -839,7 +839,6 @@ def main():
             st.session_state.theme = theme_choice
             st.rerun()
 
-        st.markdown('<div class="sidebar-header"><h4>📁 File Upload</h4></div>', unsafe_allow_html=True)
         
         # File uploader
         uploaded_file = st.file_uploader(
