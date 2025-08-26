@@ -8,13 +8,15 @@ try:
     from st_aggrid import AgGrid, GridOptionsBuilder, GridUpdateMode, DataReturnMode
     AGGRID_AVAILABLE = True
 except ImportError:
-    st.error("streamlit-aggrid not found. Please install it: pip install streamlit-aggrid")
     # Define fallback classes if import fails
     AgGrid = None
     GridOptionsBuilder = None
     GridUpdateMode = None
     DataReturnMode = None
     AGGRID_AVAILABLE = False
+    # Only show error in sidebar or as a warning, not as main error
+    import sys
+    print("Warning: streamlit-aggrid not available. Using basic dataframes.", file=sys.stderr)
 
 import inspect
 import plotly.express as px
@@ -26,8 +28,11 @@ try:
         page_icon="📊",
         layout="wide"
     )
-except Exception:
-    pass
+except Exception as e:
+    # Handle the case where page config has already been set
+    import sys
+    if "has already been set" not in str(e):
+        print(f"Warning: Page configuration error: {e}", file=sys.stderr)
 
 # Theme configurations (Kept from the original code)
 THEMES = {
