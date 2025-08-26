@@ -688,6 +688,8 @@ def main():
         st.session_state.selected_section = None
     if 'show_about' not in st.session_state:
         st.session_state.show_about = False
+    if 'show_docs' not in st.session_state:
+        st.session_state.show_docs = False
 
     # Apply theme
     apply_theme(st.session_state.theme)
@@ -749,13 +751,49 @@ def main():
                 if st.button(f"📋 {section_name}", use_container_width=True):
                     st.session_state.selected_section = section_name
 
-        # About button at the bottom
+        # Documentation and info buttons at the bottom
         st.markdown('<div class="sidebar-header"><h4>📖 Information</h4></div>', unsafe_allow_html=True)
+        if st.button("📄 Source Code & Documentation", use_container_width=True):
+            st.session_state.show_docs = not st.session_state.get('show_docs', False)
         if st.button("ℹ️ About SWMM5", use_container_width=True):
             st.session_state.show_about = not st.session_state.get('show_about', False)
 
     # Main content area
     st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2></div>', unsafe_allow_html=True)
+
+    # Show documentation information if toggled
+    if st.session_state.get('show_docs', False):
+        st.markdown("### 📄 Source Code & Documentation")
+        st.markdown("""
+        This SWMM5 .inp File Viewer application is built using Streamlit and provides an intuitive interface for viewing and analyzing SWMM5 input files.
+
+        ### 🔧 Technical Stack:
+        - **Framework**: Streamlit for web application development
+        - **Data Processing**: Pandas for file parsing and data manipulation
+        - **Visualization**: Plotly Express for interactive charts and graphs
+        - **Advanced Grids**: AgGrid for enhanced table functionality with sorting and filtering
+        - **Styling**: Custom CSS themes with multiple color schemes
+
+        ### 🚀 Key Features:
+        - **File Upload**: Support for .inp and .txt files up to 25MB
+        - **Interactive Data Grids**: Sortable, filterable, and selectable data tables
+        - **Statistical Analysis**: Built-in statistical calculations for numeric columns
+        - **Theme Support**: Multiple professional themes including university color schemes
+        - **Responsive Design**: Optimized layout for different screen sizes
+
+        ### 📊 Data Processing:
+        - Parses SWMM5 .inp files section by section
+        - Handles various data formats and structures
+        - Provides error handling for malformed data
+        - Supports large datasets with efficient memory usage
+
+        ### 🎨 User Interface:
+        - Clean, professional design inspired by InfoSWMM
+        - Sidebar navigation for easy section selection
+        - Theme customization with consistent styling
+        - Interactive elements with hover effects and animations
+        """)
+        st.markdown("---")
 
     # Show about information if toggled
     if st.session_state.get('show_about', False):
