@@ -6,11 +6,15 @@ import random
 # Ensure st_aggrid is installed in Replit: pip install streamlit-aggrid
 try:
     from st_aggrid import AgGrid, GridOptionsBuilder, GridUpdateMode, DataReturnMode
+    AGGRID_AVAILABLE = True
 except ImportError:
     st.error("streamlit-aggrid not found. Please install it: pip install streamlit-aggrid")
     # Define fallback classes if import fails
     AgGrid = None
-    GridOptionsBuilder = type('GridOptionsBuilder', (object,), {})
+    GridOptionsBuilder = None
+    GridUpdateMode = None
+    DataReturnMode = None
+    AGGRID_AVAILABLE = False
 
 import inspect
 import plotly.express as px
@@ -22,7 +26,7 @@ try:
         page_icon="📊",
         layout="wide"
     )
-except st.errors.StreamlitAPIException:
+except Exception:
     pass
 
 # Theme configurations (Kept from the original code)
@@ -387,9 +391,9 @@ def calculate_stats_for_column(df, column_name, stat_type):
 
 def display_data_with_aggrid(df, section_name):
     """Display DataFrame using AgGrid with enhanced features."""
-    if AgGrid is None:
-        st.error("AgGrid not available. Falling back to standard dataframe display.")
-        st.dataframe(df)
+    if not AGGRID_AVAILABLE or AgGrid is None:
+        st.markdown(f"<div class='section-header'><h3>📋 {section_name} Data</h3></div>", unsafe_allow_html=True)
+        st.dataframe(df, use_container_width=True)
         return
 
     try:
@@ -397,7 +401,7 @@ def display_data_with_aggrid(df, section_name):
         gb = GridOptionsBuilder.from_dataframe(df)
         gb.configure_pagination(paginationAutoPageSize=True, paginationPageSize=20)
         gb.configure_side_bar()
-        gb.configure_selection('multiple', use_checkbox=True, groupSelectsChildren="Group checkbox select children")
+        gb.configure_selection('multiple', use_checkbox=True, groupSelectsChildren=True)
         gb.configure_default_column(enablePivot=True, enableValue=True, enableRowGroup=True)
         
         # Enable filtering and sorting
@@ -425,7 +429,8 @@ def display_data_with_aggrid(df, section_name):
 
     except Exception as e:
         st.error(f"Error displaying AgGrid: {e}")
-        st.dataframe(df)
+        st.markdown(f"<div class='section-header'><h3>📋 {section_name} Data</h3></div>", unsafe_allow_html=True)
+        st.dataframe(df, use_container_width=True)
 
 
 def main():
