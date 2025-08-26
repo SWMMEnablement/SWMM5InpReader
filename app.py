@@ -508,8 +508,8 @@ def process_section_block(current_section, section_block):
 def validate_uploaded_file(uploaded_file):
     if uploaded_file is None:
         return {'is_valid': False, 'message': "No file uploaded"}
-    if uploaded_file.size > 200 * 1024 * 1024:
-        return {'is_valid': False, 'message': "🐘 File too large (>200MB)."}
+    if uploaded_file.size > 25 * 1024 * 1024:
+        return {'is_valid': False, 'message': "🐘 File too large (>25MB)."}
     ext = uploaded_file.name.split('.')[-1].lower()
     if ext not in ['inp', 'txt']:
         return {'is_valid': False, 'message': "🎭 Invalid file type. Use .inp or .txt."}
@@ -680,7 +680,7 @@ def main():
         uploaded_file = st.file_uploader(
             "Upload SWMM5 .inp file",
             type=['inp', 'txt'],
-            help="Upload a SWMM5 .inp file or text file (max 200MB)"
+            help="Upload a SWMM5 .inp file or text file (max 25MB)"
         )
 
         # Use example data button
