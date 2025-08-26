@@ -77,6 +77,14 @@ THEMES = {
         "text": "#ffffff",
         "gradient": "linear-gradient(135deg, #bb86fc 0%, #3700b3 100%)"
     },
+    "Oregon State University": {
+        "primary": "#DC4405",
+        "secondary": "#000000",
+        "accent": "#FF8C42",
+        "background": "#FFF8F5",
+        "text": "#2D2D2D",
+        "gradient": "linear-gradient(135deg, #DC4405 0%, #000000 100%)"
+    },
 }
 
 # CSS Styling (Preserving the user's extensive CSS while ensuring uniformity)
