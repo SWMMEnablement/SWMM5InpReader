@@ -882,8 +882,15 @@ def main():
         # if st.button("📄 Source Code & Documentation", use_container_width=True):
         #     st.session_state.show_docs = not st.session_state.get('show_docs', False)
 
-    # Main content area
-    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 Input File Explorer (Inspired by InfoSWMM)</h2></div>', unsafe_allow_html=True)
+    # Main content area with theme-based mascot
+    if st.session_state.theme == "Oregon State University":
+        mascot = "🦫"  # Beaver mascot
+    elif st.session_state.theme == "Gator Nation":
+        mascot = "🐊"  # Gator mascot
+    else:
+        mascot = "🏗️"  # Default construction emoji
+    
+    st.markdown(f'<div class="main-header"><h2>{mascot} SWMM5 Input File Explorer (Inspired by InfoSWMM)</h2></div>', unsafe_allow_html=True)
 
     # Show documentation information if toggled
     if st.session_state.get('show_docs', False):
