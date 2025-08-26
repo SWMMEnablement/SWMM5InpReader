@@ -895,10 +895,12 @@ def main():
             """
             st.markdown(sections_style, unsafe_allow_html=True)
             
-            for section_name in st.session_state.sections_data.keys():
-                if st.button(f"📋 {section_name}", use_container_width=True):
-                    st.session_state.selected_section = section_name
-                    st.rerun()
+            for section_name, df in st.session_state.sections_data.items():
+                # Only show sections that have data (more than 0 rows)
+                if not df.empty and len(df) > 0:
+                    if st.button(f"📋 {section_name}", use_container_width=True):
+                        st.session_state.selected_section = section_name
+                        st.rerun()
 
         # Documentation button at the bottom
         # Hidden - keep source code functionality without visible button
@@ -1041,19 +1043,17 @@ def main():
             st.markdown("### 📋 Section Overview")
             
             for section_name, df in st.session_state.sections_data.items():
-                # Always show section name and row count
-                st.markdown(f"### 📊 {section_name} ({len(df)} rows)")
-                
-                with st.expander("View Section Details", expanded=False):
-                    if not df.empty:
+                # Only show sections that have data (more than 0 rows)
+                if not df.empty and len(df) > 0:
+                    st.markdown(f"### 📊 {section_name} ({len(df)} rows)")
+                    
+                    with st.expander("View Section Details", expanded=False):
                         st.markdown(f"**Columns:** {', '.join(df.columns.tolist())}")
                         st.dataframe(df.head(5), use_container_width=True)
                         
                         if st.button(f"View Full {section_name} Data", key=f"view_{section_name}"):
                             st.session_state.selected_section = section_name
                             st.rerun()
-                    else:
-                        st.warning("No data found in this section.")
 
 
 if __name__ == "__main__":
