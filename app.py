@@ -883,7 +883,7 @@ def main():
         #     st.session_state.show_docs = not st.session_state.get('show_docs', False)
 
     # Main content area
-    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2></div>', unsafe_allow_html=True)
+    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 Input File Explorer (Inspired by InfoSWMM)</h2></div>', unsafe_allow_html=True)
 
     # Show documentation information if toggled
     if st.session_state.get('show_docs', False):
