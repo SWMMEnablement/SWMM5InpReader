@@ -232,7 +232,7 @@ def apply_theme(theme_name):
     }}
     
     .stSelectbox > div > div > div > div {{
-        color: yellow !important;
+        color: white !important;
     }}
     
     .stSelectbox label {{
