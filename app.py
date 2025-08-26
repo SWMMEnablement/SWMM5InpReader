@@ -875,6 +875,7 @@ def main():
             for section_name in st.session_state.sections_data.keys():
                 if st.button(f"📋 {section_name}", use_container_width=True):
                     st.session_state.selected_section = section_name
+                    st.rerun()
 
         # Documentation button at the bottom
         # Hidden - keep source code functionality without visible button
@@ -965,7 +966,7 @@ def main():
             st.metric("✅ Non-Empty Sections", non_empty_sections)
 
         # Display selected section or all sections
-        if st.session_state.selected_section and st.session_state.selected_section in st.session_state.sections_data:
+        if st.session_state.get('selected_section') and st.session_state.selected_section in st.session_state.sections_data:
             section_name = st.session_state.selected_section
             df = st.session_state.sections_data[section_name]
             
