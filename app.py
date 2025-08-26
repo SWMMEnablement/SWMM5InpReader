@@ -871,8 +871,8 @@ def main():
             st.success("Example data loaded!")
             st.rerun()
 
-        # Section navigation
-        if st.session_state.sections_data:
+        # Section navigation - ensure sections show after upload
+        if st.session_state.get('sections_data') and len(st.session_state.sections_data) > 0:
             st.markdown('<div class="sidebar-header"><h4>📊 Sections</h4></div>', unsafe_allow_html=True)
             
             for section_name in st.session_state.sections_data.keys():
