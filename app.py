@@ -213,14 +213,14 @@ def apply_theme(theme_name):
     /* Selectbox and Dropdown Styling */
     .stSelectbox > div > div {{
         background-color: {theme['primary']} !important;
-        color: white !important;
+        color: yellow !important;
         border: 2px solid {theme['secondary']} !important;
         border-radius: 8px !important;
     }}
     
     .stSelectbox > div > div > div {{
         background-color: {theme['primary']} !important;
-        color: white !important;
+        color: yellow !important;
     }}
     
     .stSelectbox label {{
@@ -231,7 +231,7 @@ def apply_theme(theme_name):
     /* Dropdown options styling */
     .stSelectbox > div > div[data-baseweb="select"] > div {{
         background-color: {theme['primary']} !important;
-        color: white !important;
+        color: yellow !important;
         border: 2px solid {theme['secondary']} !important;
     }}
     
@@ -244,12 +244,12 @@ def apply_theme(theme_name):
     
     div[data-baseweb="menu"] li {{
         background-color: {theme['primary']} !important;
-        color: white !important;
+        color: yellow !important;
     }}
     
     div[data-baseweb="menu"] li:hover {{
         background-color: {theme['secondary']} !important;
-        color: white !important;
+        color: yellow !important;
     }}
     
     /* File uploader styling */
