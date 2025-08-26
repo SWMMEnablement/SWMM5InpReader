@@ -874,7 +874,26 @@ def main():
 
         # Section navigation - ensure sections show after upload
         if st.session_state.get('sections_data') and len(st.session_state.sections_data) > 0:
-            st.markdown('<div class="sidebar-header"><h4>📊 Sections</h4></div>', unsafe_allow_html=True)
+            # Create a styled header that looks like the buttons
+            current_theme = get_theme(st.session_state.theme)
+            sections_style = f"""
+            <div style="
+                background: {current_theme['gradient']}; 
+                color: white; 
+                font-weight: 600; 
+                border-radius: 10px; 
+                padding: 0.7rem 1rem; 
+                margin: 15px 0 8px 0; 
+                text-align: left; 
+                min-height: 45px; 
+                display: flex; 
+                align-items: center;
+                font-size: 0.9rem;
+            ">
+                <span>📊 Sections</span>
+            </div>
+            """
+            st.markdown(sections_style, unsafe_allow_html=True)
             
             for section_name in st.session_state.sections_data.keys():
                 if st.button(f"📋 {section_name}", use_container_width=True):
