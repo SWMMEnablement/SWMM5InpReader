@@ -163,11 +163,12 @@ def apply_theme(theme_name):
     }}
 
     .sidebar-header h4 {{
-        color: white !important;
+        color: #FFD700 !important;
         font-size: 1rem !important;
         font-weight: 600 !important;
         margin: 0 !important;
         text-align: center !important;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important;
     }}
 
      /* Main content header (Center Container) */
