@@ -686,6 +686,8 @@ def main():
         st.session_state.sections_data = {}
     if 'selected_section' not in st.session_state:
         st.session_state.selected_section = None
+    if 'show_about' not in st.session_state:
+        st.session_state.show_about = False
 
     # Apply theme
     apply_theme(st.session_state.theme)
@@ -747,11 +749,16 @@ def main():
                 if st.button(f"📋 {section_name}", use_container_width=True):
                     st.session_state.selected_section = section_name
 
+        # About button at the bottom
+        st.markdown('<div class="sidebar-header"><h4>📖 Information</h4></div>', unsafe_allow_html=True)
+        if st.button("ℹ️ About SWMM5", use_container_width=True):
+            st.session_state.show_about = not st.session_state.get('show_about', False)
+
     # Main content area
     st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2></div>', unsafe_allow_html=True)
 
-    if not st.session_state.sections_data:
-        st.info("👆 Please upload a SWMM5 .inp file or use the example data to get started.")
+    # Show about information if toggled
+    if st.session_state.get('show_about', False):
         st.markdown("### 📖 About SWMM5")
         st.markdown("""
         **SWMM5** refers to the Storm Water Management Model version 5, a free, open-source software tool developed by the U.S. Environmental Protection Agency (EPA) for simulating hydrology, hydraulics, and water quality in urban stormwater, wastewater, and combined sewer systems. It uses text-based input files with the .inp extension to define model components, such as subcatchments, junctions, conduits, pumps, and simulation options. These .inp files are structured into sections (e.g., [OPTIONS], [SUBCATCHMENTS], [CONDUITS]) with data organized in columns for parameters like area, slope, or flow rates.
@@ -768,6 +775,10 @@ def main():
         - **🎨 Multiple Themes**: Professional styling options including university themes
         - **📁 File Validation**: Support for .inp and .txt files up to 25MB
         """)
+        st.markdown("---")
+
+    if not st.session_state.sections_data:
+        st.info("👆 Please upload a SWMM5 .inp file or use the example data to get started.")
         
     else:
         # Display section overview
