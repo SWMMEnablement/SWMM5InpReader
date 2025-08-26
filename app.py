@@ -844,43 +844,29 @@ def main():
             label_visibility="collapsed"
         )
         
-        if uploaded_file is not None:
-            if uploaded_file.size > 25 * 1024 * 1024:  # 25MB limit
-                st.error("File size exceeds 25MB limit. Please upload a smaller file.")
-            else:
-                try:
-                    # Read and process the uploaded file
-                    stringio = StringIO(uploaded_file.getvalue().decode("utf-8"))
-                    content = stringio.read()
-                    st.session_state.sections_data = optimized_parse_inp(content)
-                    st.success(f"✅ Successfully loaded {uploaded_file.name}")
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"Error processing file: {str(e)}")
-
-        # Use example data button
-        if st.button("📝 Use Example Data", use_container_width=True):
-            st.session_state.sections_data = optimized_parse_inp(EXAMPLE_INP)
-            st.success("Example data loaded!")
-
         # Process uploaded file
         if uploaded_file is not None:
             validation = validate_uploaded_file(uploaded_file)
             
             if validation['is_valid']:
-                st.success(validation['message'])
-                
                 try:
                     # Read and parse file
                     content = uploaded_file.read().decode('utf-8')
                     with st.spinner("Parsing SWMM5 file..."):
                         st.session_state.sections_data = optimized_parse_inp(content)
                     st.success(f"✅ File parsed successfully! Found {len(st.session_state.sections_data)} sections.")
+                    st.rerun()
                     
                 except Exception as e:
                     st.error(f"Error reading file: {e}")
             else:
                 st.error(validation['message'])
+
+        # Use example data button
+        if st.button("📝 Use Example Data", use_container_width=True):
+            st.session_state.sections_data = optimized_parse_inp(EXAMPLE_INP)
+            st.success("Example data loaded!")
+            st.rerun()
 
         # Section navigation
         if st.session_state.sections_data:
