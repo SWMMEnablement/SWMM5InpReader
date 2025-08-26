@@ -757,7 +757,6 @@ def main():
             st.session_state.theme = theme_choice
             st.rerun()
 
-        # Hidden file uploader for functionality
         uploaded_file = None
 
         # Use example data button
@@ -844,7 +843,28 @@ def main():
         st.markdown("---")
 
     if not st.session_state.sections_data:
-        st.info("👆 Please upload a SWMM5 .inp file or use the example data to get started.")
+        # File upload section in main interface
+        st.markdown("### 📁 Upload SWMM5 File")
+        uploaded_file = st.file_uploader(
+            "Choose a SWMM5 .inp file",
+            type=['inp', 'txt'],
+            help="Upload a SWMM5 .inp file or text file (max 25MB)",
+            label_visibility="collapsed"
+        )
+        
+        if uploaded_file is not None:
+            if uploaded_file.size > 25 * 1024 * 1024:  # 25MB limit
+                st.error("File size exceeds 25MB limit. Please upload a smaller file.")
+            else:
+                try:
+                    # Read and process the uploaded file
+                    stringio = StringIO(uploaded_file.getvalue().decode("utf-8"))
+                    content = stringio.read()
+                    st.session_state.sections_data = optimized_parse_inp(content)
+                    st.success(f"✅ Successfully loaded {uploaded_file.name}")
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"Error processing file: {str(e)}")
         
         st.markdown("### 📖 About This Application")
         st.markdown("""
