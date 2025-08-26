@@ -181,9 +181,10 @@ def apply_theme(theme_name):
     }}
 
     .main-header h2 {{
-        color: white !important;
+        color: #FFD700 !important;
         font-size: 1.8rem !important;
         margin: 0 !important;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5) !important;
     }}
 
     .section-header {{
