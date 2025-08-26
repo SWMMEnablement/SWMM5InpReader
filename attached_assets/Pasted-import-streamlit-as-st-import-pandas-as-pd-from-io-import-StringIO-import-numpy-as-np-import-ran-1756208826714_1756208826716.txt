@@ -1,0 +1,640 @@
+import streamlit as st
+import pandas as pd
+from io import StringIO
+import numpy as np
+import random
+# Ensure st_aggrid is installed in Replit: pip install streamlit-aggrid
+try:
+    from st_aggrid import AgGrid, GridOptionsBuilder, GridUpdateMode, DataReturnMode
+except ImportError:
+    st.error("streamlit-aggrid not found. Please install it: pip install streamlit-aggrid")
+    # Define fallback classes if import fails
+    AgGrid = None
+    GridOptionsBuilder = type('GridOptionsBuilder', (object,), {})
+
+import inspect
+import plotly.express as px
+
+# Set page configuration (Must be the first Streamlit command)
+try:
+    st.set_page_config(
+        page_title="SWMM5 .inp File Viewer (Enhanced)",
+        page_icon="📊",
+        layout="wide"
+    )
+except st.errors.StreamlitAPIException:
+    pass
+
+# Theme configurations (Kept from the original code)
+THEMES = {
+    "Ocean Blue": {
+        "primary": "#0066cc",
+        "secondary": "#004499",
+        "accent": "#66b3ff",
+        "background": "#f0f8ff",
+        "text": "#333333",
+        "gradient": "linear-gradient(135deg, #0066cc 0%, #004499 100%)"
+    },
+    "Forest Green": {
+        "primary": "#228b22",
+        "secondary": "#006400",
+        "accent": "#90ee90",
+        "background": "#f0fff0",
+        "text": "#2d4a2d",
+        "gradient": "linear-gradient(135deg, #228b22 0%, #006400 100%)"
+    },
+     "Professional Blue": {
+        "primary": "#1f4e79",
+        "secondary": "#2c5aa0",
+        "accent": "#87ceeb",
+        "background": "#f8fafc",
+        "text": "#1a202c",
+        "gradient": "linear-gradient(135deg, #1f4e79 0%, #2c5aa0 100%)"
+    },
+    "Gator Nation": {
+        "primary": "#FF6600",
+        "secondary": "#0021A5",
+        "accent": "#FFB366",
+        "background": "#FFF9F5",
+        "text": "#1a1a1a",
+        "gradient": "linear-gradient(135deg, #FF6600 0%, #0021A5 100%)"
+    },
+    "Dark Mode": {
+        "primary": "#bb86fc",
+        "secondary": "#3700b3",
+        "accent": "#03dac6",
+        "background": "#121212",
+        "text": "#ffffff",
+        "gradient": "linear-gradient(135deg, #bb86fc 0%, #3700b3 100%)"
+    },
+}
+
+# CSS Styling (Preserving the user's extensive CSS while ensuring uniformity)
+def apply_theme(theme_name):
+    """Apply custom CSS theme."""
+    # Default to Professional Blue if theme not found
+    theme = THEMES.get(theme_name, THEMES["Professional Blue"])
+
+    # The CSS focuses on making the sidebar (left container) buttons uniform and adapting the layout.
+    st.markdown(f"""
+    <style>
+    /* Main app background */
+    .stApp {{
+        background-color: {theme['background']};
+        color: {theme['text']};
+    }}
+
+    /* Sidebar styling (Left Container) */
+    section[data-testid="stSidebar"] {{
+        background-color: #ffffff;
+        border-right: 2px solid {theme['primary']};
+    }}
+
+    /* --- Uniform button styling for Sidebar (Requirement 7) --- */
+    
+    /* Target all buttons in the sidebar */
+    .stSidebar .stButton {{
+        width: 100% !important;
+        margin-bottom: 0.5rem !important;
+    }}
+
+    .stSidebar .stButton > button {{
+        width: 100% !important;
+        background: {theme['gradient']} !important;
+        border: none !important;
+        color: white !important;
+        font-weight: 600 !important;
+        border-radius: 10px !important;
+        padding: 0.7rem 1rem !important;
+        min-height: 45px !important;
+        font-size: 0.9rem !important;
+        transition: all 0.2s ease !important;
+        text-align: left; /* Align text for section buttons */
+    }}
+
+    .stSidebar .stButton > button:hover {{
+        background: {theme['secondary']} !important;
+        opacity: 0.9;
+        transform: translateY(-2px);
+    }}
+    
+    /* Ensure button text is white */
+    .stSidebar .stButton > button * {{
+        color: white !important;
+    }}
+
+    /* Header styling for sidebar sections */
+    .sidebar-header {{
+        background: {theme['gradient']} !important;
+        border-radius: 10px !important;
+        padding: 12px 16px !important;
+        margin: 15px 0 8px 0 !important;
+    }}
+
+    .sidebar-header h4 {{
+        color: white !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        margin: 0 !important;
+        text-align: center !important;
+    }}
+
+     /* Main content header (Center Container) */
+    .main-header {{
+        background: {theme['gradient']};
+        padding: 1rem 1.5rem;
+        border-radius: 12px;
+        color: white !important;
+        margin-bottom: 1rem;
+        text-align: center;
+    }}
+
+    .main-header h2 {{
+        color: white !important;
+        font-size: 1.8rem !important;
+        margin: 0 !important;
+    }}
+
+    .section-header {{
+        background: {theme['gradient']};
+        color: white !important;
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin: 0.8rem 0;
+    }}
+    .section-header h3 {{
+        color: white !important;
+        margin: 0 !important;
+        font-size: 1.2rem !important;
+    }}
+
+    /* AgGrid Header Styling - Crucial for visibility */
+     .ag-header-cell {{
+        background: {theme['gradient']} !important;
+        color: white !important;
+    }}
+    .ag-header-cell-text {{
+        color: white !important;
+    }}
+    
+    /* AgGrid Context Menu Styling */
+    .ag-menu {{
+        background-color: #ffffff !important;
+        border: 1px solid {theme['primary']} !important;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
+    }}
+    .ag-menu-option {{
+        color: {theme['text']} !important;
+    }}
+    .ag-menu-option:hover {{
+        background-color: {theme['accent']} !important;
+    }}
+    
+    /* Ensure general text visibility */
+    .stMarkdown, p, div, label {{
+         color: {theme['text']} !important;
+    }}
+
+    </style>
+    """, unsafe_allow_html=True)
+
+# Example SWMM5 .inp file content
+EXAMPLE_INP = """
+[TITLE]
+Example SWMM Project
+
+[OPTIONS]
+FLOW_UNITS CFS
+INFILTRATION GREEN_AMPT
+
+[JUNCTIONS]
+;;Name Elev Ymax Y0 Ysur Apond
+NODE1 10.0 12.0 0.5 0 0
+NODE2 10.5 12.0 0.2 0 0
+NODE3 5.0 8.0 0.1 0 0
+
+[OUTFALLS]
+;;Name Elev Type Stage Tide_Gate Route_To
+OUTFALL1 0.0 FREE NO NO
+
+[CONDUITS]
+;;Name Node1 Node2 Length Roughness InOffset OutOffset InitFlow MaxFlow
+C1 NODE1 NODE3 800 0.01 0 0 5 10
+C2 NODE2 NODE3 800 0.015 0 0 2 10
+C3 NODE3 OUTFALL1 400 0.01 0 0 7 15
+
+[XSECTIONS]
+;;Link Shape Geom1 Geom2 Geom3 Geom4 Barrels Culvert
+C1 CIRCULAR 1.0 0 0 0 1 0
+C2 CIRCULAR 1.5 0 0 0 1 0
+C3 CIRCULAR 1.0 0 0 0 1 0
+
+[COORDINATES]
+;;Node X-Coord Y-Coord
+NODE1 4000 5000
+NODE2 7000 4000
+NODE3 4600 3400
+OUTFALL1 7000 500
+"""
+
+# Requirement 1: Faster SWMM5 File Reading (Optimized Parser)
+# Standard SWMM column definitions
+SWMM_COLUMNS = {
+    'JUNCTIONS': ['Name', 'Elevation', 'MaxDepth', 'InitDepth', 'SurDepth', 'Aponded'],
+    'OUTFALLS': ['Name', 'Elevation', 'Type', 'Stage_Data', 'Gated', 'Route_To'],
+    'CONDUITS': ['Name', 'FromNode', 'ToNode', 'Length', 'Roughness', 'InOffset', 'OutOffset', 'InitFlow', 'MaxFlow'],
+    'XSECTIONS': ['Link', 'Shape', 'Geom1', 'Geom2', 'Geom3', 'Geom4', 'Barrels', 'Culvert'],
+    'COORDINATES': ['Node', 'X-Coord', 'Y-Coord'],
+    'OPTIONS': ['Option', 'Value'],
+    'SUBCATCHMENTS': ['Name', 'RainGage', 'Outlet', 'Area', 'Imperv%', 'Width', 'Slope%', 'CurbLen', 'SnowPack'],
+}
+
+# Use st.cache_data to cache the results of the parsing function for speed.
+@st.cache_data(show_spinner=False)
+def optimized_parse_inp(_inp_content):
+    """
+    Parses SWMM5 .inp content efficiently using Pandas read_csv on file segments.
+    """
+    sections = {}
+    lines = _inp_content.splitlines()
+    current_section = None
+    start_index = 0
+
+    # Iterate through lines to find section boundaries
+    for i, line in enumerate(lines):
+        stripped_line = line.strip()
+
+        if stripped_line.startswith('['):
+            # Process previous section if it exists
+            if current_section:
+                # Extract the block of text for the section
+                section_block = '\n'.join(lines[start_index:i])
+                # Process the section block
+                sections[current_section] = process_section_block(current_section, section_block)
+
+            # Start new section
+            current_section = stripped_line[1:-1].upper()
+            start_index = i + 1 # Data starts after the header
+
+    # Process the last section
+    if current_section:
+        section_block = '\n'.join(lines[start_index:])
+        sections[current_section] = process_section_block(current_section, section_block)
+
+    return sections
+
+def process_section_block(current_section, section_block):
+    """Helper function to process a specific section block using Pandas."""
+    data_io = StringIO(section_block)
+    try:
+        # Use Pandas read_csv for fast parsing. Handles comments (';') and whitespace separation.
+        # We use header=None and low_memory=False for robustness with large files/mixed types.
+        df = pd.read_csv(data_io, sep=r'\s+', header=None, comment=';', skip_blank_lines=True, low_memory=False)
+
+        if not df.empty:
+            # Assign column names based on SWMM standard definitions (simple and fast)
+            if current_section in SWMM_COLUMNS:
+                cols = SWMM_COLUMNS[current_section]
+                if df.shape[1] > len(cols):
+                    # More columns found than standard
+                    df.columns = cols + [f'Extra_{j}' for j in range(len(cols), df.shape[1])]
+                else:
+                    # Fewer or equal columns found
+                    df.columns = cols[:df.shape[1]]
+            else:
+                # Generic columns for non-standard sections
+                df.columns = [f'Col_{j+1}' for j in range(df.shape[1])]
+            return df
+
+    except Exception as e:
+        # Log error and return empty DataFrame if parsing fails
+        print(f"Error parsing section {current_section}: {e}")
+        return pd.DataFrame()
+    return pd.DataFrame()
+
+
+# File Validation
+def validate_uploaded_file(uploaded_file):
+    if uploaded_file is None:
+        return {'is_valid': False, 'message': "No file uploaded"}
+    if uploaded_file.size > 200 * 1024 * 1024:
+        return {'is_valid': False, 'message': "🐘 File too large (>200MB)."}
+    ext = uploaded_file.name.split('.')[-1].lower()
+    if ext not in ['inp', 'txt']:
+        return {'is_valid': False, 'message': "🎭 Invalid file type. Use .inp or .txt."}
+    return {'is_valid': True, 'message': "✅ File looks good!"}
+
+
+# Requirement 4 & 5: Grid Statistics (Helper functions)
+def calculate_stats_for_column(df, column_name, stat_type):
+    """Calculates specific statistics for a given column and displays them."""
+    if column_name not in df.columns:
+        st.error(f"Error: Column '{column_name}' not found.")
+        return
+
+    # Attempt numeric conversion
+    series = pd.to_numeric(df[column_name], errors='coerce')
+    is_numeric = not series.isnull().all()
+
+    # Check if the column has numeric data for specific stats
+    if not is_numeric and stat_type != 'summary':
+         st.warning(f"Column '{column_name}' does not contain numeric data for {stat_type} calculation.")
+         return
+
+    # Display the results container
+    st.markdown("---")
+    st.markdown(f"### 📊 Statistics Result for: `{column_name}`")
+
+    if stat_type == 'mean':
+        st.success(f"**Mean**: {series.mean():.4f}")
+    elif stat_type == 'median':
+        st.success(f"**Median**: {series.median():.4f}")
+    elif stat_type == 'std':
+        st.success(f"**Std Dev**: {series.std():.4f}")
+    elif stat_type == 'min':
+        st.success(f"**Min**: {series.min()}")
+    elif stat_type == 'max':
+        st.success(f"**Max**: {series.max()}")
+    elif stat_type == 'summary':
+        # Comprehensive summary
+        st.markdown("##### Basic Info")
+        st.markdown(f"**Total Count:** {len(df[column_name])}")
+        st.markdown(f"**Unique Values:** {df[column_name].nunique()}")
+        st.markdown(f"**Missing Values:** {df[column_name].isnull().sum()}")
+
+        if is_numeric:
+            st.markdown("##### Numeric Statistics")
+            # Display standard descriptive statistics
+            st.dataframe(series.describe())
+            
+            st.markdown("##### Distribution (Histogram)")
+            try:
+                # Generate and display histogram
+                fig = px.histogram(series.dropna(), nbins=30, title=f"Distribution of {column_name}")
+                st.plotly_chart(fig, use_container_width=True)
+            except Exception as e:
+                st.warning(f"Could not generate histogram: {e}")
+
+        # Frequency Table
+        st.markdown("##### Top 10 Frequencies")
+        st.dataframe(df[column_name].value_counts().head(10))
+
+# Requirement 3: Grid Display with Right-Click Context Menu
+def display_aggrid(df, section_name, theme):
+    """Displays the DataFrame using AgGrid with a custom right-click context menu for stats."""
+    
+    if AgGrid is None:
+        st.dataframe(df, use_container_width=True, height=600)
+        return
+
+    gb = GridOptionsBuilder.from_dataframe(df)
+    gb.configure_default_column(resizable=True, sortable=True, filter=True, editable=False)
+    gb.configure_pagination(paginationAutoPageSize=False, paginationPageSize=20)
+
+    # Configure the context menu (Requirement 4 & 5)
+    # This setup relies on st-aggrid capturing the 'action' string and the 'colId' (Column ID)
+    gb.configure_grid_options(
+        enableRangeSelection=True,
+        allowContextMenuWithControlKey=True,
+        getContextMenuItems=[
+             {
+                "name": "📊 Statistics (Selected Column)",
+                "subMenu": [
+                    {"name": "Calculate Mean", "action": f"stat_mean_{section_name}"},
+                    {"name": "Calculate Median", "action": f"stat_median_{section_name}"},
+                    {"name": "Calculate Std Dev", "action": f"stat_std_{section_name}"},
+                    {"name": "Find Min", "action": f"stat_min_{section_name}"},
+                    {"name": "Find Max", "action": f"stat_max_{section_name}"},
+                    "separator",
+                    {"name": "Full Summary & Histogram", "action": f"stat_summary_{section_name}"},
+                ]
+            },
+            "separator",
+            "copy",
+            "copyWithHeaders",
+            "export",
+        ]
+    )
+
+    grid_options = gb.build()
+
+    st.info("💡 Tip: Right-click on any cell in the grid below to access statistics options for that specific column.")
+
+    grid_response = AgGrid(
+        df,
+        gridOptions=grid_options,
+        height=600,
+        width='100%',
+        data_return_mode=DataReturnMode.AS_INPUT,
+        # MODEL_CHANGED is crucial for capturing events like context menu actions
+        update_mode=GridUpdateMode.MODEL_CHANGED,
+        fit_columns_on_grid_load=False,
+        allow_unsafe_jscode=True, # Required for custom events/JS
+        enable_enterprise_modules=True, # Required for context menus
+        key=f"aggrid_center_{section_name}",
+        theme='streamlit', # Use streamlit theme
+    )
+
+    # Process the response for context menu actions
+    # st-aggrid captures the event data when a context menu item is clicked.
+    if grid_response and 'event_data' in grid_response and grid_response['event_data']:
+        event_data = grid_response['event_data']
+
+        # We look for actionId (the custom action string) and colId (the column clicked).
+        action_id = event_data.get('actionId')
+        # 'colId' is the property AgGrid uses for the column identifier
+        column_id = event_data.get('colId')
+
+        if action_id and column_id:
+            if action_id.startswith(f"stat_"):
+                # Extract the stat type (e.g., 'mean' from 'stat_mean_SECTIONNAME')
+                stat_type = action_id.split('_')[1]
+
+                # Calculate and display the result
+                calculate_stats_for_column(df, column_id, stat_type)
+                
+        elif action_id:
+            # Handle cases where the action was triggered but the column ID wasn't captured reliably
+             if action_id.startswith(f"stat_"):
+                st.warning("Could not determine the selected column. Please ensure you right-click directly on a data cell.")
+
+# Requirement 6: Source Code and Documentation Helpers
+def get_source_code():
+    """Attempts to retrieve the source code using inspect."""
+    try:
+        # Use inspect to get the source of the current module
+        return inspect.getsource(inspect.getmodule(inspect.currentframe().f_back))
+    except Exception as e:
+        return f"# Could not retrieve source code automatically: {e}\n# This can happen in certain deployment environments like Replit if the file structure is complex."
+
+def get_documentation():
+    return """
+### 📚 Application Documentation
+
+#### Overview
+This application provides an optimized interface for viewing and analyzing SWMM5 `.inp` files, designed for speed and interactivity.
+
+#### Key Features & Implementation
+1.  **Optimized Parsing (Faster Reading)**: Employs Pandas `read_csv` on file segments for significantly faster loading of large `.inp` files. Results are cached for instant re-access.
+2.  **Interactive Layout**: Sections are selected from the left sidebar (container) and the data grid is viewed in the center container.
+3.  **AgGrid Integration**: High-performance, feature-rich grid for data visualization.
+4.  **Column Statistics via Right-Click**: Right-click any cell and use the context menu to calculate specific statistics (Mean, Median, Summary, Histogram) specifically for that column. This uses the event capturing capabilities of `st-aggrid`.
+
+#### How to Use
+1.  **Load Data**: Upload an `.inp` file or click "Load Example File" in the sidebar.
+2.  **Select Section**: Once loaded, the SWMM5 sections appear in the sidebar under "SWMM5 Sections". Click one to view it.
+3.  **Analyze Data**: In the center grid, right-click a cell and select an option from the "📊 Statistics" submenu. The result will appear below the grid.
+"""
+
+# Main Application Logic (Requirement 2: Interactive Layout)
+def main():
+    # Initialize session state variables
+    if 'selected_section' not in st.session_state:
+        st.session_state.selected_section = None
+    if 'current_theme' not in st.session_state:
+        st.session_state.current_theme = "Professional Blue"
+    if 'dataframes' not in st.session_state:
+        st.session_state.dataframes = {}
+    if 'view_mode' not in st.session_state:
+        st.session_state.view_mode = 'data' # data, source, docs
+
+    # Apply theme
+    apply_theme(st.session_state.current_theme)
+    theme = THEMES[st.session_state.current_theme]
+
+    # Left Sidebar (Left Container)
+    with st.sidebar:
+        st.markdown('<div class="sidebar-header"><h4>📁 Data Source</h4></div>', unsafe_allow_html=True)
+
+        # File Uploader
+        uploaded_file = st.file_uploader("Upload SWMM5 .inp or .txt", type=['inp', 'txt'], label_visibility="collapsed")
+
+        # Example Button
+        use_example = st.button("📋 Load Example File", use_container_width=True)
+
+        # Handle File Upload and Processing
+        # We use a identifier (filename or "EXAMPLE") to check if the data needs reprocessing
+        current_data_source = None
+        if uploaded_file:
+            current_data_source = uploaded_file.name
+        elif use_example:
+            current_data_source = "EXAMPLE"
+
+        if current_data_source:
+            # Check if the data source has changed since the last load
+            if 'last_data_source' not in st.session_state or st.session_state.last_data_source != current_data_source:
+                
+                if uploaded_file:
+                    validation = validate_uploaded_file(uploaded_file)
+                    if validation['is_valid']:
+                        try:
+                            # Read content (using errors='ignore' for robustness)
+                            content = uploaded_file.read().decode('utf-8', errors='ignore')
+                            with st.spinner("Parsing file (Optimized)..."):
+                                # Use the fast, cached parser
+                                st.session_state.dataframes = optimized_parse_inp(content)
+                            st.success(validation['message'])
+                        except Exception as e:
+                            st.error(f"Error processing file: {e}")
+                    else:
+                        st.error(validation['message'])
+                
+                elif use_example:
+                    with st.spinner("Loading example..."):
+                        st.session_state.dataframes = optimized_parse_inp(EXAMPLE_INP)
+                    st.success("✅ Example data loaded.")
+
+                # Update state after successful load
+                if st.session_state.dataframes:
+                    st.session_state.last_data_source = current_data_source
+                    # Auto-select the first section
+                    st.session_state.selected_section = list(st.session_state.dataframes.keys())[0]
+                    st.session_state.view_mode = 'data'
+                    st.rerun() # Rerun to update the UI immediately
+
+
+        st.markdown("---")
+
+        # Requirement 2: SWMM5 Sections on the left-hand side container
+        st.markdown('<div class="sidebar-header"><h4>📊 SWMM5 Sections</h4></div>', unsafe_allow_html=True)
+        if st.session_state.dataframes:
+            for section_name, df in st.session_state.dataframes.items():
+                # Use buttons for selection (Requirement 7: Uniform buttons)
+                label = f"[{section_name}] ({len(df)} rows)"
+                if st.button(label, use_container_width=True, key=f"btn_select_{section_name}"):
+                    st.session_state.selected_section = section_name
+                    st.session_state.view_mode = 'data'
+                    st.rerun()
+        else:
+            st.info("Load a file to see sections.")
+
+        st.markdown("---")
+
+        # Requirement 6: Source Code and Documentation Access
+        st.markdown('<div class="sidebar-header"><h4>📚 App Info</h4></div>', unsafe_allow_html=True)
+        
+        if st.button("💻 View Source Code", use_container_width=True):
+            st.session_state.view_mode = 'source'
+            st.rerun()
+
+        if st.button("📄 View Documentation", use_container_width=True):
+            st.session_state.view_mode = 'docs'
+            st.rerun()
+
+        st.markdown("---")
+
+        # Theme Selection
+        st.markdown('<div class="sidebar-header"><h4>🎨 Theme</h4></div>', unsafe_allow_html=True)
+        selected_theme = st.selectbox(
+            "Select Theme",
+            list(THEMES.keys()),
+            index=list(THEMES.keys()).index(st.session_state.current_theme),
+            label_visibility="collapsed"
+        )
+
+        if selected_theme != st.session_state.current_theme:
+            st.session_state.current_theme = selected_theme
+            st.rerun()
+
+    # Center Container (Main View)
+    st.markdown('''
+    <div class="main-header">
+        <h2>📊 SWMM5 .inp File Interactive Viewer</h2>
+    </div>
+    ''', unsafe_allow_html=True)
+
+    # Display Content based on view mode
+    if st.session_state.view_mode == 'source':
+        st.subheader("💻 Application Source Code")
+        source_code = get_source_code()
+        st.code(source_code, language='python')
+        st.download_button(
+            label="Download Source Code",
+            data=source_code,
+            file_name="swmm_app.py",
+            mime="text/x-python"
+        )
+
+    elif st.session_state.view_mode == 'docs':
+        st.subheader("📄 Application Documentation")
+        st.markdown(get_documentation())
+
+    # Requirement 2: Sections show up on the center container as a grid
+    elif st.session_state.view_mode == 'data':
+        if st.session_state.selected_section and st.session_state.selected_section in st.session_state.dataframes:
+            section_name = st.session_state.selected_section
+            df = st.session_state.dataframes[section_name]
+
+            st.markdown(f'<div class="section-header"><h3>Section: [{section_name}]</h3></div>', unsafe_allow_html=True)
+
+            # Display the grid with right-click stats functionality
+            display_aggrid(df, section_name, theme)
+
+        else:
+            if st.session_state.dataframes:
+                 st.info("⬅️ Select a section from the left sidebar to view its data.")
+            else:
+                st.info("⬅️ Please load a file using the sidebar to begin.")
+
+if __name__ == "__main__":
+    main()
