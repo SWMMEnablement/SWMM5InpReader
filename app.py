@@ -24,7 +24,7 @@ import plotly.express as px
 # Set page configuration (Must be the first Streamlit command)
 try:
     st.set_page_config(
-        page_title="SWMM5 .inp File Viewer (Enhanced)",
+        page_title="SWMM5 .inp File Viewer (InfoSWMM Legacy Grid and Stat View)",
         page_icon="📊",
         layout="wide"
     )
@@ -678,7 +678,7 @@ def main():
                     st.session_state.selected_section = section_name
 
     # Main content area
-    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (Enhanced)</h2></div>', unsafe_allow_html=True)
+    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (InfoSWMM Legacy Grid and Stat View)</h2></div>', unsafe_allow_html=True)
 
     if not st.session_state.sections_data:
         st.info("👆 Please upload a SWMM5 .inp file or use the example data to get started.")
