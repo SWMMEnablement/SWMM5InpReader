@@ -875,7 +875,9 @@ def main():
                     
                     with st.spinner("Parsing SWMM5 file..."):
                         st.session_state.sections_data = optimized_parse_inp(content)
-                    st.success(f"✅ File parsed successfully! Found {len(st.session_state.sections_data)} sections.")
+                        st.session_state.data_source = "uploaded_file"  # Track data source
+                        st.session_state.uploaded_filename = uploaded_file.name  # Track filename
+                    st.success(f"✅ File '{uploaded_file.name}' parsed successfully! Found {len(st.session_state.sections_data)} sections.")
                     st.rerun()
                     
                 except Exception as e:
@@ -886,7 +888,9 @@ def main():
         # Use example data button
         if st.button("📝 Use Example Data", use_container_width=True):
             st.session_state.sections_data = optimized_parse_inp(EXAMPLE_INP)
-            st.success("Example data loaded!")
+            st.session_state.data_source = "example_data"  # Track data source
+            st.session_state.uploaded_filename = "Example Data"  # Clear filename
+            st.success("Example data loaded! (7 sections)")
             st.rerun()
 
         # Section navigation - ensure sections show after upload
@@ -1000,6 +1004,17 @@ def main():
         """)
         
     else:
+        # Show current data source
+        data_source = st.session_state.get('data_source', 'unknown')
+        filename = st.session_state.get('uploaded_filename', 'Unknown')
+        
+        if data_source == "uploaded_file":
+            st.info(f"📂 Displaying data from uploaded file: **{filename}**")
+        elif data_source == "example_data":
+            st.info(f"📝 Displaying **Example Data** - Upload a file to view your own data")
+        else:
+            st.info(f"📊 Displaying loaded data")
+            
         # Display section overview
         col1, col2, col3 = st.columns(3)
         
