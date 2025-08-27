@@ -551,43 +551,6 @@ def apply_theme(theme_name):
     """, unsafe_allow_html=True)
 
 # Example SWMM5 .inp file content
-EXAMPLE_INP = """
-[TITLE]
-Example SWMM Project
-
-[OPTIONS]
-FLOW_UNITS CFS
-INFILTRATION GREEN_AMPT
-
-[JUNCTIONS]
-;;Name Elev Ymax Y0 Ysur Apond
-NODE1 10.0 12.0 0.5 0 0
-NODE2 10.5 12.0 0.2 0 0
-NODE3 5.0 8.0 0.1 0 0
-
-[OUTFALLS]
-;;Name Elev Type Stage Tide_Gate Route_To
-OUTFALL1 0.0 FREE NO NO
-
-[CONDUITS]
-;;Name Node1 Node2 Length Roughness InOffset OutOffset InitFlow MaxFlow
-C1 NODE1 NODE3 800 0.01 0 0 5 10
-C2 NODE2 NODE3 800 0.015 0 0 2 10
-C3 NODE3 OUTFALL1 400 0.01 0 0 7 15
-
-[XSECTIONS]
-;;Link Shape Geom1 Geom2 Geom3 Geom4 Barrels Culvert
-C1 CIRCULAR 1.0 0 0 0 1 0
-C2 CIRCULAR 1.5 0 0 0 1 0
-C3 CIRCULAR 1.0 0 0 0 1 0
-
-[COORDINATES]
-;;Node X-Coord Y-Coord
-NODE1 4000 5000
-NODE2 7000 4000
-NODE3 4600 3400
-OUTFALL1 7000 500
-"""
 
 # Requirement 1: Faster SWMM5 File Reading (Optimized Parser)
 # Standard SWMM column definitions
@@ -926,14 +889,6 @@ def main():
             else:
                 st.error(validation['message'])
 
-        # Use example data button - only show if no file is uploaded
-        if not uploaded_file:
-            if st.button("📝 Use Example Data", use_container_width=True):
-                st.session_state.sections_data = optimized_parse_inp(EXAMPLE_INP)
-                st.session_state.data_source = "example_data"  # Track data source
-                st.session_state.uploaded_filename = "Example Data"  # Clear filename
-                st.success("Example data loaded! (7 sections)")
-                st.rerun()
 
         # Section navigation - ensure sections show after upload
         if st.session_state.get('sections_data'):
@@ -1029,7 +984,7 @@ def main():
         st.markdown("---")
 
     if not st.session_state.get('sections_data') or len(st.session_state.sections_data) == 0:
-        st.info("👆 Please upload a SWMM5 .inp file or use the example data to get started.")
+        st.info("👆 Please upload a SWMM5 .inp file to get started.")
         
         st.markdown("### 📖 About This Application")
         st.markdown("""
@@ -1057,8 +1012,6 @@ def main():
         
         if data_source == "uploaded_file":
             st.info(f"📂 Displaying data from uploaded file: **{filename}**")
-        elif data_source == "example_data":
-            st.info(f"📝 Displaying **Example Data** - Upload a file to view your own data")
         else:
             st.info(f"📊 Displaying loaded data")
             
