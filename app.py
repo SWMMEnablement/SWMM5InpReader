@@ -906,11 +906,16 @@ def main():
             st.markdown(sections_style, unsafe_allow_html=True)
             
             for section_name, df in st.session_state.sections_data.items():
-                # Only show sections that have data (more than 0 rows)
+                # Show all sections, but indicate their status
                 if not df.empty and len(df) > 0:
-                    if st.button(f"📋 {section_name}", use_container_width=True):
+                    # Section has data
+                    if st.button(f"📋 {section_name} ({len(df)} rows)", use_container_width=True):
                         st.session_state.selected_section = section_name
                         st.rerun()
+                else:
+                    # Section is empty or has parsing issues
+                    if st.button(f"⚠️ {section_name} (empty)", use_container_width=True, disabled=True):
+                        pass  # Disabled button for empty sections
 
         # Documentation button at the bottom
         # Hidden - keep source code functionality without visible button
