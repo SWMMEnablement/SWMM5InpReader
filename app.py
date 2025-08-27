@@ -895,7 +895,22 @@ def main():
             sections_count = len(st.session_state.sections_data)
             non_empty_count = sum(1 for df in st.session_state.sections_data.values() if not df.empty)
             
-            st.success(f"✅ File processed: {sections_count} sections found, {non_empty_count} with data")
+            # Theme-styled success message
+            current_theme = THEMES.get(st.session_state.theme, THEMES["Gator Nation"])
+            success_style = f"""
+            <div style="
+                background: {current_theme['gradient']};
+                color: white;
+                padding: 10px 15px;
+                border-radius: 8px;
+                margin: 10px 0;
+                font-weight: bold;
+                border: 2px solid {current_theme['accent']};
+            ">
+                ✅ File processed: {sections_count} sections found, {non_empty_count} with data
+            </div>
+            """
+            st.markdown(success_style, unsafe_allow_html=True)
 
         # Documentation button at the bottom
         # Hidden - keep source code functionality without visible button
@@ -910,7 +925,7 @@ def main():
     else:
         mascot = "🏗️"  # Default construction emoji
     
-    st.markdown(f'<div class="main-header"><h2>{mascot} SWMM5 Input File Explorer (Inspired by InfoSWMM)</h2></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="main-header"><h2 style="color: #FFD700; font-weight: bold;">{mascot} SWMM5 Input File Explorer (Inspired by InfoSWMM)</h2></div>', unsafe_allow_html=True)
 
     # Show documentation information if toggled
     if st.session_state.get('show_docs', False):
@@ -1029,44 +1044,49 @@ def main():
                 
         else:
             # Show clickable section boxes
-            st.markdown("### 📂 Click on a section to view data, statistics, and graphs")
+            st.markdown('<h3 style="color: #FFD700;">📂 Click on a section to view data, statistics, and graphs</h3>', unsafe_allow_html=True)
             
-            # Create a grid of clickable section boxes
+            # Debug: Show count of sections to verify data exists
             sections_with_data = [(name, df) for name, df in st.session_state.sections_data.items() if not df.empty and len(df) > 0]
+            st.write(f"Debug: Found {len(sections_with_data)} sections with data")
             
-            # Display sections in a grid (3 columns)
-            cols_per_row = 3
-            for i in range(0, len(sections_with_data), cols_per_row):
-                cols = st.columns(cols_per_row)
-                
-                for j in range(cols_per_row):
-                    if i + j < len(sections_with_data):
-                        section_name, df = sections_with_data[i + j]
-                        
-                        with cols[j]:
-                            # Create a styled box button
-                            button_style = f"""
-                            <div style="
-                                background: linear-gradient(135deg, #FF6600 0%, #FF8533 100%);
-                                border: 2px solid #0066CC;
-                                border-radius: 10px;
-                                padding: 20px;
-                                text-align: center;
-                                margin: 10px 0;
-                                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-                                cursor: pointer;
-                                transition: all 0.3s ease;
-                            ">
-                                <h4 style="color: white; margin: 0 0 10px 0; font-weight: bold;">{section_name}</h4>
-                                <p style="color: white; margin: 0; font-size: 16px;">{len(df)} rows</p>
-                            </div>
-                            """
-                            st.markdown(button_style, unsafe_allow_html=True)
+            if len(sections_with_data) > 0:
+                # Display sections in a grid (3 columns)
+                cols_per_row = 3
+                for i in range(0, len(sections_with_data), cols_per_row):
+                    cols = st.columns(cols_per_row)
+                    
+                    for j in range(cols_per_row):
+                        if i + j < len(sections_with_data):
+                            section_name, df = sections_with_data[i + j]
                             
-                            # Invisible button that covers the styled div
-                            if st.button(f"Select {section_name}", key=f"select_{section_name}", use_container_width=True):
-                                st.session_state.selected_section = section_name
-                                st.rerun()
+                            with cols[j]:
+                                # Create a styled box button using theme colors
+                                current_theme = THEMES.get(st.session_state.theme, THEMES["Gator Nation"])
+                                button_style = f"""
+                                <div style="
+                                    background: {current_theme['gradient']};
+                                    border: 2px solid {current_theme['secondary']};
+                                    border-radius: 10px;
+                                    padding: 20px;
+                                    text-align: center;
+                                    margin: 10px 0;
+                                    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+                                    cursor: pointer;
+                                    transition: all 0.3s ease;
+                                ">
+                                    <h4 style="color: white; margin: 0 0 10px 0; font-weight: bold;">{section_name}</h4>
+                                    <p style="color: white; margin: 0; font-size: 16px;">{len(df)} rows</p>
+                                </div>
+                                """
+                                st.markdown(button_style, unsafe_allow_html=True)
+                                
+                                # Invisible button that covers the styled div
+                                if st.button(f"Select {section_name}", key=f"select_{section_name}", use_container_width=True):
+                                    st.session_state.selected_section = section_name
+                                    st.rerun()
+            else:
+                st.warning("No sections with data found. Please check your file format.")
     
     else:
         # Show welcome message only when no data is loaded
