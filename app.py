@@ -892,7 +892,7 @@ def main():
         # Section navigation - ensure sections show after upload
         if st.session_state.get('sections_data') and len(st.session_state.sections_data) > 0:
             # Create a styled header that looks like the buttons
-            current_theme = get_theme(st.session_state.theme)
+            current_theme = THEMES.get(st.session_state.theme, THEMES["Professional Blue"])
             sections_style = f"""
             <div style="
                 background: {current_theme['gradient']}; 
