@@ -907,13 +907,17 @@ def main():
                     
                     # Immediately show sections without waiting for rerun
                     if parsed_data:
-                        st.markdown("**📊 Available Sections:**")
+                        st.markdown(f"**📂 Sections from uploaded file '{uploaded_file.name}':**")
                         sections_with_data = 0
                         for section_name, df in parsed_data.items():
                             if not df.empty and len(df) > 0:
                                 sections_with_data += 1
                                 st.write(f"• {section_name} ({len(df)} rows)")
                         st.write(f"Found {sections_with_data} sections with data out of {len(parsed_data)} total sections.")
+                        
+                        # Clear any existing session state that might interfere
+                        if 'selected_section' in st.session_state:
+                            st.session_state.selected_section = None
                     
                     st.rerun()
                     
@@ -922,13 +926,14 @@ def main():
             else:
                 st.error(validation['message'])
 
-        # Use example data button
-        if st.button("📝 Use Example Data", use_container_width=True):
-            st.session_state.sections_data = optimized_parse_inp(EXAMPLE_INP)
-            st.session_state.data_source = "example_data"  # Track data source
-            st.session_state.uploaded_filename = "Example Data"  # Clear filename
-            st.success("Example data loaded! (7 sections)")
-            st.rerun()
+        # Use example data button - only show if no file is uploaded
+        if not uploaded_file:
+            if st.button("📝 Use Example Data", use_container_width=True):
+                st.session_state.sections_data = optimized_parse_inp(EXAMPLE_INP)
+                st.session_state.data_source = "example_data"  # Track data source
+                st.session_state.uploaded_filename = "Example Data"  # Clear filename
+                st.success("Example data loaded! (7 sections)")
+                st.rerun()
 
         # Section navigation - ensure sections show after upload
         if st.session_state.get('sections_data'):
