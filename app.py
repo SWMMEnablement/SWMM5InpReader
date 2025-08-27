@@ -1008,18 +1008,28 @@ def main():
             non_empty_sections = sum(1 for df in st.session_state.sections_data.values() if not df.empty)
             st.metric("✅ Non-Empty Sections", non_empty_sections)
 
-        # Display selected section or all sections
+        # Display selected section data or show clickable section boxes
         if st.session_state.get('selected_section') and st.session_state.selected_section in st.session_state.sections_data:
             section_name = st.session_state.selected_section
             df = st.session_state.sections_data[section_name]
             
+            # Back button
+            if st.button("← Back to Section Overview", use_container_width=True):
+                st.session_state.selected_section = None
+                st.rerun()
+            
+            st.markdown("---")
+            
             if not df.empty:
+                # Display section header
+                st.markdown(f"### 📊 {section_name} Section ({len(df)} rows)")
+                
                 # Display section data with AgGrid
                 display_data_with_aggrid(df, section_name)
                 
                 # Statistical analysis section
                 st.markdown("---")
-                st.markdown("### 📊 Statistical Analysis")
+                st.markdown("### 📈 Statistical Analysis & Graphs")
                 
                 col1, col2, col3 = st.columns(3)
                 
@@ -1050,22 +1060,45 @@ def main():
                 st.warning(f"Section '{section_name}' is empty or could not be parsed.")
                 
         else:
-            # Show overview of all sections
-            st.markdown("### 📋 Section Overview")
+            # Show clickable section boxes
+            st.markdown("### 📂 Click on a section to view data, statistics, and graphs")
             
-            for section_name, df in st.session_state.sections_data.items():
-                # Only show sections that have data (more than 0 rows)
-                if not df.empty and len(df) > 0:
-                    st.markdown(f"### 📊 {section_name} ({len(df)} rows)")
-                    
-                    with st.expander("View Section Details", expanded=False):
-                        st.markdown(f"**Columns:** {', '.join(df.columns.tolist())}")
-                        st.dataframe(df.head(5), use_container_width=True)
+            # Create a grid of clickable section boxes
+            sections_with_data = [(name, df) for name, df in st.session_state.sections_data.items() if not df.empty and len(df) > 0]
+            
+            # Display sections in a grid (3 columns)
+            cols_per_row = 3
+            for i in range(0, len(sections_with_data), cols_per_row):
+                cols = st.columns(cols_per_row)
+                
+                for j in range(cols_per_row):
+                    if i + j < len(sections_with_data):
+                        section_name, df = sections_with_data[i + j]
                         
-                        if st.button(f"View Full {section_name} Data", key=f"view_{section_name}"):
-                            st.session_state.selected_section = section_name
-                            st.success(f"Loading full {section_name} data...")
-                            st.rerun()
+                        with cols[j]:
+                            # Create a styled box button
+                            button_style = f"""
+                            <div style="
+                                background: linear-gradient(135deg, #FF6600 0%, #FF8533 100%);
+                                border: 2px solid #0066CC;
+                                border-radius: 10px;
+                                padding: 20px;
+                                text-align: center;
+                                margin: 10px 0;
+                                box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                            ">
+                                <h4 style="color: white; margin: 0 0 10px 0; font-weight: bold;">{section_name}</h4>
+                                <p style="color: white; margin: 0; font-size: 16px;">{len(df)} rows</p>
+                            </div>
+                            """
+                            st.markdown(button_style, unsafe_allow_html=True)
+                            
+                            # Invisible button that covers the styled div
+                            if st.button(f"Select {section_name}", key=f"select_{section_name}", use_container_width=True):
+                                st.session_state.selected_section = section_name
+                                st.rerun()
     
     else:
         # Show welcome message only when no data is loaded
