@@ -883,6 +883,11 @@ def main():
             st.rerun()
 
         # Section navigation - ensure sections show after upload
+        # Debug info
+        st.write(f"Debug - sections_data exists: {st.session_state.get('sections_data') is not None}")
+        if st.session_state.get('sections_data'):
+            st.write(f"Debug - number of sections: {len(st.session_state.sections_data)}")
+        
         if st.session_state.get('sections_data') and len(st.session_state.sections_data) > 0:
             # Create a styled header that looks like the buttons
             current_theme = THEMES.get(st.session_state.theme, THEMES["Professional Blue"])
