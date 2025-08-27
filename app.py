@@ -983,29 +983,8 @@ def main():
         """)
         st.markdown("---")
 
-    if not st.session_state.get('sections_data') or len(st.session_state.sections_data) == 0:
-        st.info("👆 Please upload a SWMM5 .inp file to get started.")
-        
-        st.markdown("### 📖 About This Application")
-        st.markdown("""
-        This application provides an enhanced viewer for SWMM5 (Storm Water Management Model) .inp files with the following features:
-
-        - **🚀 Fast Parsing**: Optimized Pandas-based parser for large files
-        - **📊 Interactive Grids**: Enhanced data viewing with AgGrid
-        - **📈 Statistical Analysis**: Built-in tools for numeric data analysis
-        - **🎨 Multiple Themes**: Professional styling options
-        - **📁 File Validation**: Support for .inp and .txt files up to 25MB
-        
-        **SWMM5** refers to the Storm Water Management Model version 5, a free, open-source software tool developed by the U.S. Environmental Protection Agency (EPA) for simulating hydrology, hydraulics, and water quality in urban stormwater, wastewater, and combined sewer systems. It uses text-based input files with the .inp extension to define model components, such as subcatchments, junctions, conduits, pumps, and simulation options. These .inp files are structured into sections (e.g., [OPTIONS], [SUBCATCHMENTS], [CONDUITS]) with data organized in columns for parameters like area, slope, or flow rates.
-
-        A **"SWMM5 .inp File Viewer"** is a tool or application designed to open, parse, and display the contents of these .inp files in a user-friendly way, often breaking down the sections into readable tables, grids, or column-based views for easier inspection, editing, or analysis without running the full simulation.
-
-        The phrase **"(ala InfoSWMM)"** means "in the style of" or "similar to" InfoSWMM. InfoSWMM is a commercial GIS-integrated extension of SWMM5 (now part of Autodesk's portfolio after acquiring Innovyze), which provides a graphical user interface (GUI) for viewing and managing SWMM5 models. It allows users to visualize .inp file data in tabular formats, with features like column sorting, filtering, and mapping integration—making it more accessible than editing raw text files in a basic editor.
-
-        Overall, **"SWMM5 .inp File Viewer (ala InfoSWMM)"** describes a viewer app or feature that mimics InfoSWMM's intuitive, column-oriented display of SWMM5 input data, likely for tasks like reviewing model setups or extracting specific sections without needing the full InfoSWMM software. InfoSWMM is being retired by Autodesk due to the retirement of ArcMap by ESRI in 2026.
-        """)
-        
-    else:
+    # Show data overview if sections exist, otherwise show welcome message
+    if st.session_state.get('sections_data') and len(st.session_state.sections_data) > 0:
         # Show current data source
         data_source = st.session_state.get('data_source', 'unknown')
         filename = st.session_state.get('uploaded_filename', 'Unknown')
@@ -1087,6 +1066,23 @@ def main():
                             st.session_state.selected_section = section_name
                             st.success(f"Loading full {section_name} data...")
                             st.rerun()
+    
+    else:
+        # Show welcome message only when no data is loaded
+        st.info("👆 Please upload a SWMM5 .inp file to get started.")
+        
+        st.markdown("### 📖 About This Application")
+        st.markdown("""
+        This application provides an enhanced viewer for SWMM5 (Storm Water Management Model) .inp files with the following features:
+
+        - **🚀 Fast Parsing**: Optimized Pandas-based parser for large files
+        - **📊 Interactive Grids**: Enhanced data viewing with AgGrid
+        - **📈 Statistical Analysis**: Built-in tools for numeric data analysis
+        - **🎨 Gator Nation Theme**: Professional orange and blue styling
+        - **📁 File Validation**: Support for .inp and .txt files up to 25MB
+        
+        **SWMM5** refers to the Storm Water Management Model version 5, a free, open-source software tool developed by the U.S. Environmental Protection Agency (EPA) for simulating hydrology, hydraulics, and water quality in urban stormwater, wastewater, and combined sewer systems.
+        """)
 
 
 if __name__ == "__main__":
