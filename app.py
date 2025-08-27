@@ -637,11 +637,29 @@ def optimized_parse_inp(_inp_content):
 
 def process_section_block(current_section, section_block):
     """Helper function to process a specific section block using Pandas."""
-    data_io = StringIO(section_block)
+    # Clean the section block - remove empty lines and comments
+    lines = []
+    for line in section_block.split('\n'):
+        line = line.strip()
+        # Skip empty lines and comment lines
+        if line and not line.startswith(';'):
+            # Remove inline comments
+            if ';' in line:
+                line = line.split(';')[0].strip()
+            if line:  # Only add if there's content after removing comments
+                lines.append(line)
+    
+    if not lines:
+        return pd.DataFrame()
+    
     try:
-        # Use Pandas read_csv for fast parsing. Handles comments (';') and whitespace separation.
-        # We use header=None and low_memory=False for robustness with large files/mixed types.
-        df = pd.read_csv(data_io, sep=r'\s+', header=None, comment=';', skip_blank_lines=True, low_memory=False)
+        # Try different parsing approaches
+        data_io = StringIO('\n'.join(lines))
+        
+        # Use more flexible parsing - let pandas determine columns automatically
+        df = pd.read_csv(data_io, sep=r'\s+', header=None, engine='python', 
+                        skip_blank_lines=True, low_memory=False, 
+                        skipinitialspace=True, on_bad_lines='skip')
 
         if not df.empty:
             # Assign column names based on SWMM standard definitions (simple and fast)
@@ -659,9 +677,25 @@ def process_section_block(current_section, section_block):
             return df
 
     except Exception as e:
-        # Log error and return empty DataFrame if parsing fails
-        print(f"Error parsing section {current_section}: {e}")
-        return pd.DataFrame()
+        # Try a simpler approach if pandas fails
+        try:
+            rows = []
+            for line in lines:
+                # Split by any whitespace and filter out empty strings
+                row = [item for item in line.split() if item]
+                if row:
+                    rows.append(row)
+            
+            if rows:
+                # Create DataFrame from the list of lists
+                df = pd.DataFrame(rows)
+                # Assign generic column names
+                df.columns = [f'Col_{j+1}' for j in range(df.shape[1])]
+                return df
+        except Exception as e2:
+            print(f"Error parsing section {current_section}: {e} (fallback also failed: {e2})")
+            return pd.DataFrame()
+            
     return pd.DataFrame()
 
 
