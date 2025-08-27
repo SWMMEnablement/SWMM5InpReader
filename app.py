@@ -93,8 +93,8 @@ THEMES = {
 # CSS Styling (Preserving the user's extensive CSS while ensuring uniformity)
 def apply_theme(theme_name):
     """Apply custom CSS theme."""
-    # Default to Professional Blue if theme not found
-    theme = THEMES.get(theme_name, THEMES["Professional Blue"])
+    # Default to Gator Nation if theme not found
+    theme = THEMES.get(theme_name, THEMES["Gator Nation"])
 
     # The CSS focuses on making the sidebar (left container) buttons uniform and adapting the layout.
     st.markdown(f"""
@@ -924,7 +924,7 @@ def main():
         
         if st.session_state.get('sections_data') and len(st.session_state.sections_data) > 0:
             # Create a styled header that looks like the buttons
-            current_theme = THEMES.get(st.session_state.theme, THEMES["Professional Blue"])
+            current_theme = THEMES.get(st.session_state.theme, THEMES["Gator Nation"])
             sections_style = f"""
             <div style="
                 background: {current_theme['gradient']}; 
