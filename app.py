@@ -1085,6 +1085,7 @@ def main():
                         
                         if st.button(f"View Full {section_name} Data", key=f"view_{section_name}"):
                             st.session_state.selected_section = section_name
+                            st.success(f"Loading full {section_name} data...")
                             st.rerun()
 
 
