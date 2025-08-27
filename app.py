@@ -897,10 +897,24 @@ def main():
                         st.warning("⚠️ File contains some non-standard characters that were replaced. The file should still parse correctly.")
                     
                     with st.spinner("Parsing SWMM5 file..."):
-                        st.session_state.sections_data = optimized_parse_inp(content)
+                        parsed_data = optimized_parse_inp(content)
+                        st.session_state.sections_data = parsed_data
                         st.session_state.data_source = "uploaded_file"  # Track data source
                         st.session_state.uploaded_filename = uploaded_file.name  # Track filename
-                    st.success(f"✅ File '{uploaded_file.name}' parsed successfully! Found {len(st.session_state.sections_data)} sections.")
+                        
+                    # Force display immediately
+                    st.success(f"✅ File '{uploaded_file.name}' parsed successfully! Found {len(parsed_data)} sections.")
+                    
+                    # Immediately show sections without waiting for rerun
+                    if parsed_data:
+                        st.markdown("**📊 Available Sections:**")
+                        sections_with_data = 0
+                        for section_name, df in parsed_data.items():
+                            if not df.empty and len(df) > 0:
+                                sections_with_data += 1
+                                st.write(f"• {section_name} ({len(df)} rows)")
+                        st.write(f"Found {sections_with_data} sections with data out of {len(parsed_data)} total sections.")
+                    
                     st.rerun()
                     
                 except Exception as e:
@@ -917,12 +931,7 @@ def main():
             st.rerun()
 
         # Section navigation - ensure sections show after upload
-        # Debug info
-        st.write(f"Debug - sections_data exists: {st.session_state.get('sections_data') is not None}")
         if st.session_state.get('sections_data'):
-            st.write(f"Debug - number of sections: {len(st.session_state.sections_data)}")
-        
-        if st.session_state.get('sections_data') and len(st.session_state.sections_data) > 0:
             # Create a styled header that looks like the buttons
             current_theme = THEMES.get(st.session_state.theme, THEMES["Gator Nation"])
             sections_style = f"""
