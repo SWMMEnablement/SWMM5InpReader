@@ -854,8 +854,25 @@ def main():
             
             if validation['is_valid']:
                 try:
-                    # Read and parse file
-                    content = uploaded_file.read().decode('utf-8')
+                    # Read file content with encoding fallback
+                    raw_content = uploaded_file.read()
+                    
+                    # Try multiple encodings in order of preference
+                    encodings_to_try = ['utf-8', 'latin-1', 'cp1252', 'iso-8859-1']
+                    content = None
+                    
+                    for encoding in encodings_to_try:
+                        try:
+                            content = raw_content.decode(encoding)
+                            break
+                        except UnicodeDecodeError:
+                            continue
+                    
+                    if content is None:
+                        # If all encodings fail, use utf-8 with error replacement
+                        content = raw_content.decode('utf-8', errors='replace')
+                        st.warning("⚠️ File contains some non-standard characters that were replaced. The file should still parse correctly.")
+                    
                     with st.spinner("Parsing SWMM5 file..."):
                         st.session_state.sections_data = optimized_parse_inp(content)
                     st.success(f"✅ File parsed successfully! Found {len(st.session_state.sections_data)} sections.")
