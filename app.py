@@ -890,40 +890,12 @@ def main():
                 st.error(validation['message'])
 
 
-        # Section navigation - ensure sections show after upload
+        # Simple upload status - show when file is uploaded
         if st.session_state.get('sections_data'):
-            # Create a styled header that looks like the buttons
-            current_theme = THEMES.get(st.session_state.theme, THEMES["Gator Nation"])
-            sections_style = f"""
-            <div style="
-                background: {current_theme['gradient']}; 
-                color: white; 
-                font-weight: 600; 
-                border-radius: 10px; 
-                padding: 0.7rem 1rem; 
-                margin: 15px 0 8px 0; 
-                text-align: left; 
-                min-height: 45px; 
-                display: flex; 
-                align-items: center;
-                font-size: 0.9rem;
-            ">
-                <span>📊 Sections</span>
-            </div>
-            """
-            st.markdown(sections_style, unsafe_allow_html=True)
+            sections_count = len(st.session_state.sections_data)
+            non_empty_count = sum(1 for df in st.session_state.sections_data.values() if not df.empty)
             
-            for section_name, df in st.session_state.sections_data.items():
-                # Show all sections, but indicate their status
-                if not df.empty and len(df) > 0:
-                    # Section has data
-                    if st.button(f"📋 {section_name} ({len(df)} rows)", use_container_width=True):
-                        st.session_state.selected_section = section_name
-                        st.rerun()
-                else:
-                    # Section is empty or has parsing issues
-                    if st.button(f"⚠️ {section_name} (empty)", use_container_width=True, disabled=True):
-                        pass  # Disabled button for empty sections
+            st.success(f"✅ File processed: {sections_count} sections found, {non_empty_count} with data")
 
         # Documentation button at the bottom
         # Hidden - keep source code functionality without visible button
@@ -989,10 +961,6 @@ def main():
         data_source = st.session_state.get('data_source', 'unknown')
         filename = st.session_state.get('uploaded_filename', 'Unknown')
         
-        if data_source == "uploaded_file":
-            st.info(f"📂 Displaying data from uploaded file: **{filename}**")
-        else:
-            st.info(f"📊 Displaying loaded data")
             
         # Display section overview
         col1, col2, col3 = st.columns(3)
