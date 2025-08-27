@@ -810,7 +810,7 @@ def main():
     
     # Initialize session state
     if 'theme' not in st.session_state:
-        st.session_state.theme = "Professional Blue"
+        st.session_state.theme = "Gator Nation"
     if 'sections_data' not in st.session_state:
         st.session_state.sections_data = {}
     if 'selected_section' not in st.session_state:
@@ -825,19 +825,8 @@ def main():
 
     # Sidebar
     with st.sidebar:
-        st.markdown('<div class="sidebar-header"><h4>🎨 Theme Selection</h4></div>', unsafe_allow_html=True)
-        
-        # Theme selector
-        theme_choice = st.selectbox(
-            "Choose Theme:",
-            list(THEMES.keys()),
-            index=list(THEMES.keys()).index(st.session_state.theme),
-            key="theme_selector"
-        )
-        
-        if theme_choice != st.session_state.theme:
-            st.session_state.theme = theme_choice
-            st.rerun()
+        # Fixed Gator Nation theme - no theme selector needed
+        st.session_state.theme = "Gator Nation"
 
         
         # File uploader
