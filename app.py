@@ -66,8 +66,7 @@ THEMES = {
         "secondary": "#0021A5",
         "accent": "#FFB366",
         "background": "#FFF9F5",
-        "text": "#000000",
-        "button_text": "#FFFFFF",
+        "text": "#1a1a1a",
         "gradient": "linear-gradient(135deg, #FF6600 0%, #0021A5 100%)"
     },
     "Dark Mode": {
@@ -76,7 +75,6 @@ THEMES = {
         "accent": "#03dac6",
         "background": "#121212",
         "text": "#ffffff",
-        "button_text": "#000000",
         "gradient": "linear-gradient(135deg, #bb86fc 0%, #3700b3 100%)"
     },
     "Oregon State University": {
@@ -84,8 +82,7 @@ THEMES = {
         "secondary": "#000000",
         "accent": "#FF8C42",
         "background": "#FFF8F5",
-        "text": "#000000",
-        "button_text": "#FFFFFF",
+        "text": "#2D2D2D",
         "gradient": "linear-gradient(135deg, #DC4405 0%, #000000 100%)"
     },
 }
@@ -93,8 +90,8 @@ THEMES = {
 # CSS Styling (Preserving the user's extensive CSS while ensuring uniformity)
 def apply_theme(theme_name):
     """Apply custom CSS theme."""
-    # Default to Gator Nation if theme not found
-    theme = THEMES.get(theme_name, THEMES["Gator Nation"])
+    # Default to Professional Blue if theme not found
+    theme = THEMES.get(theme_name, THEMES["Professional Blue"])
 
     # The CSS focuses on making the sidebar (left container) buttons uniform and adapting the layout.
     st.markdown(f"""
@@ -163,12 +160,11 @@ def apply_theme(theme_name):
     }}
 
     .sidebar-header h4 {{
-        color: #FFD700 !important;
+        color: white !important;
         font-size: 1rem !important;
         font-weight: 600 !important;
         margin: 0 !important;
         text-align: center !important;
-        text-shadow: 1px 1px 2px rgba(0,0,0,0.5) !important;
     }}
 
      /* Main content header (Center Container) */
@@ -182,10 +178,9 @@ def apply_theme(theme_name):
     }}
 
     .main-header h2 {{
-        color: #FFD700 !important;
+        color: white !important;
         font-size: 1.8rem !important;
         margin: 0 !important;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.5) !important;
     }}
 
     .section-header {{
@@ -217,7 +212,7 @@ def apply_theme(theme_name):
         box-shadow: 0 4px 8px rgba(0,0,0,0.2) !important;
     }}
     .ag-menu-option {{
-        color: white !important;
+        color: {theme['text']} !important;
     }}
     .ag-menu-option:hover {{
         background-color: {theme['accent']} !important;
@@ -237,7 +232,7 @@ def apply_theme(theme_name):
     }}
     
     .stSelectbox > div > div > div > div {{
-        color: white !important;
+        color: yellow !important;
     }}
     
     .stSelectbox label {{
@@ -333,114 +328,58 @@ def apply_theme(theme_name):
     }}
     
     .stFileUploader label {{
-        color: white !important;
+        color: {theme['text']} !important;
         font-weight: 600 !important;
     }}
     
-    /* Force AgGrid theme styling with maximum specificity */
-    .ag-theme-streamlit,
-    .ag-theme-streamlit .ag-root,
-    .ag-theme-streamlit .ag-root-wrapper,
-    div[class*="ag-theme"] {{
+    /* AgGrid comprehensive theme styling */
+    .ag-theme-streamlit {{
         --ag-background-color: {theme['background']} !important;
         --ag-header-background-color: {theme['primary']} !important;
         --ag-header-foreground-color: white !important;
         --ag-border-color: {theme['secondary']} !important;
         --ag-row-hover-color: {theme['accent']} !important;
         --ag-odd-row-background-color: {theme['background']} !important;
-        --ag-even-row-background-color: {theme['background']} !important;
+        --ag-even-row-background-color: rgba(255,255,255,0.1) !important;
         --ag-selected-row-background-color: {theme['accent']} !important;
         --ag-checkbox-checked-color: {theme['primary']} !important;
         --ag-range-selection-background-color: {theme['accent']} !important;
-        --ag-foreground-color: {theme['text']} !important;
-        --ag-data-color: {theme['text']} !important;
-        --ag-cell-horizontal-border: 1px solid {theme['secondary']} !important;
-        --ag-row-border-color: {theme['secondary']} !important;
-        background-color: {theme['background']} !important;
-        color: white !important;
     }}
     
-    /* Override any default ag-grid styling */
-    div[class*="ag-"] {{
-        background-color: {theme['background']} !important;
-        color: white !important;
-    }}
-    
-    .ag-root-wrapper,
-    .ag-root,
-    .ag-body-viewport,
-    .ag-center-cols-viewport,
-    .ag-body-horizontal-scroll-viewport,
-    .ag-body-vertical-scroll-viewport {{
+    .ag-root-wrapper {{
         border: 2px solid {theme['primary']} !important;
         border-radius: 8px !important;
         background-color: {theme['background']} !important;
-        color: white !important;
     }}
     
-    /* Force all grid headers with proper contrast */
-    .ag-header,
-    .ag-header-viewport,
-    .ag-header-container,
-    .ag-header-row,
-    .ag-header-cell,
-    .ag-header-cell-label,
-    .ag-header-cell-text {{
-        background-color: {theme['primary']} !important;
-        color: {theme.get('button_text', 'white')} !important;
-        border-color: {theme['secondary']} !important;
-    }}
-    
-    /* Force grid cell and row styling with proper contrast */
-    .ag-theme-streamlit .ag-cell,
-    .ag-cell,
-    div[class*="ag-cell"] {{
+    /* Grid cell styling */
+    .ag-cell {{
         color: {theme['text']} !important;
-        background-color: {theme['background']} !important;
         border-right: 1px solid {theme['secondary']} !important;
-        border-bottom: 1px solid {theme['secondary']} !important;
     }}
     
-    .ag-theme-streamlit .ag-row,
-    .ag-row,
-    div[class*="ag-row"] {{
+    /* Grid row styling */
+    .ag-row {{
         background-color: {theme['background']} !important;
         border-bottom: 1px solid {theme['secondary']} !important;
-        color: white !important;
     }}
     
-    .ag-theme-streamlit .ag-row:nth-child(even),
-    .ag-row:nth-child(even),
-    .ag-row-even {{
-        background-color: {theme['background']} !important;
-    }}
-    
-    .ag-theme-streamlit .ag-row:nth-child(odd),
-    .ag-row:nth-child(odd),
-    .ag-row-odd {{
-        background-color: {theme['background']} !important;
-    }}
-    
-    .ag-row:hover,
-    .ag-row-hover {{
+    .ag-row:hover {{
         background-color: {theme['accent']} !important;
     }}
     
-    .ag-row-selected,
-    .ag-row.ag-row-selected {{
+    .ag-row-selected {{
         background-color: {theme['accent']} !important;
     }}
     
     /* Pagination styling */
-    .ag-paging-panel,
-    .ag-paging-row-summary-panel {{
+    .ag-paging-panel {{
         background-color: {theme['primary']} !important;
         color: white !important;
         border-top: 2px solid {theme['secondary']} !important;
     }}
     
-    .ag-paging-button,
-    .ag-paging-button span {{
+    .ag-paging-button {{
         background-color: {theme['secondary']} !important;
         color: white !important;
         border: 1px solid {theme['accent']} !important;
@@ -450,13 +389,11 @@ def apply_theme(theme_name):
         background-color: {theme['accent']} !important;
     }}
     
-    /* Filter and menu styling */
-    .ag-filter,
-    .ag-menu,
-    .ag-popup {{
+    /* Filter styling */
+    .ag-filter {{
         background-color: {theme['background']} !important;
         border: 2px solid {theme['primary']} !important;
-        color: white !important;
+        color: {theme['text']} !important;
     }}
     
     .ag-filter-header-container {{
@@ -464,93 +401,62 @@ def apply_theme(theme_name):
         color: white !important;
     }}
     
-    /* Checkbox and selection styling */
-    .ag-checkbox-input-wrapper,
-    .ag-checkbox-input {{
-        background-color: {theme['background']} !important;
+    /* Checkbox styling */
+    .ag-checkbox-input-wrapper {{
+        background-color: {theme['primary']} !important;
         border: 2px solid {theme['secondary']} !important;
     }}
     
-    .ag-checkbox-input-wrapper.ag-checked,
-    .ag-checkbox-input:checked {{
-        background-color: {theme['primary']} !important;
-        border-color: {theme['primary']} !important;
-    }}
-    
-    /* Side bar and tool panel styling */
-    .ag-side-bar,
-    .ag-tool-panel {{
-        background-color: {theme['background']} !important;
-        border-left: 2px solid {theme['primary']} !important;
-        color: white !important;
-    }}
-    
-    /* Sort indicators */
-    .ag-header-cell-sorted-asc,
-    .ag-header-cell-sorted-desc {{
-        background-color: {theme['secondary']} !important;
-    }}
-    
-    /* Force text color in all ag-grid elements */
-    div[class*="ag-"] span,
-    div[class*="ag-"] div,
-    div[class*="ag-"] {{
-        color: inherit !important;
-    }}
-    
-    /* Override Streamlit's default ag-grid styling */
-    .stDataFrame div[class*="ag-"] {{
-        background-color: {theme['background']} !important;
-        color: white !important;
-    }}
-    
-    /* Streamlit dataframe styling when AgGrid is not available */
-    .stDataFrame {{
-        border: 2px solid {theme['primary']} !important;
-        border-radius: 8px !important;
-    }}
-    
-    .stDataFrame > div {{
-        background-color: {theme['background']} !important;
-    }}
-    
-    .stDataFrame table {{
-        background-color: {theme['background']} !important;
-        color: white !important;
-    }}
-    
-    .stDataFrame thead th {{
-        background-color: {theme['primary']} !important;
-        color: white !important;
-        border-bottom: 2px solid {theme['secondary']} !important;
-    }}
-    
-    .stDataFrame tbody td {{
-        color: white !important;
-        border-right: 1px solid {theme['secondary']} !important;
-    }}
-    
-    .stDataFrame tbody tr:hover {{
+    .ag-checkbox-input-wrapper.ag-checked {{
         background-color: {theme['accent']} !important;
     }}
     
-    .stDataFrame tbody tr:nth-child(even) {{
-        background-color: rgba(255,255,255,0.05) !important;
-    }}
-    
-    /* Main content text should be black */
-    .stMarkdown, .stMarkdown p, .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6 {{
-         color: black !important;
-    }}
-    
-    .stMarkdown li, .stMarkdown strong {{
-         color: black !important;
+    /* Ensure general text visibility */
+    .stMarkdown, p, div, label {{
+         color: {theme['text']} !important;
     }}
 
     </style>
     """, unsafe_allow_html=True)
 
 # Example SWMM5 .inp file content
+EXAMPLE_INP = """
+[TITLE]
+Example SWMM Project
+
+[OPTIONS]
+FLOW_UNITS CFS
+INFILTRATION GREEN_AMPT
+
+[JUNCTIONS]
+;;Name Elev Ymax Y0 Ysur Apond
+NODE1 10.0 12.0 0.5 0 0
+NODE2 10.5 12.0 0.2 0 0
+NODE3 5.0 8.0 0.1 0 0
+
+[OUTFALLS]
+;;Name Elev Type Stage Tide_Gate Route_To
+OUTFALL1 0.0 FREE NO NO
+
+[CONDUITS]
+;;Name Node1 Node2 Length Roughness InOffset OutOffset InitFlow MaxFlow
+C1 NODE1 NODE3 800 0.01 0 0 5 10
+C2 NODE2 NODE3 800 0.015 0 0 2 10
+C3 NODE3 OUTFALL1 400 0.01 0 0 7 15
+
+[XSECTIONS]
+;;Link Shape Geom1 Geom2 Geom3 Geom4 Barrels Culvert
+C1 CIRCULAR 1.0 0 0 0 1 0
+C2 CIRCULAR 1.5 0 0 0 1 0
+C3 CIRCULAR 1.0 0 0 0 1 0
+
+[COORDINATES]
+;;Node X-Coord Y-Coord
+NODE1 4000 5000
+NODE2 7000 4000
+NODE3 4600 3400
+OUTFALL1 7000 500
+"""
 
 # Requirement 1: Faster SWMM5 File Reading (Optimized Parser)
 # Standard SWMM column definitions
@@ -600,29 +506,11 @@ def optimized_parse_inp(_inp_content):
 
 def process_section_block(current_section, section_block):
     """Helper function to process a specific section block using Pandas."""
-    # Clean the section block - remove empty lines and comments
-    lines = []
-    for line in section_block.split('\n'):
-        line = line.strip()
-        # Skip empty lines and comment lines
-        if line and not line.startswith(';'):
-            # Remove inline comments
-            if ';' in line:
-                line = line.split(';')[0].strip()
-            if line:  # Only add if there's content after removing comments
-                lines.append(line)
-    
-    if not lines:
-        return pd.DataFrame()
-    
+    data_io = StringIO(section_block)
     try:
-        # Try different parsing approaches
-        data_io = StringIO('\n'.join(lines))
-        
-        # Use more flexible parsing - let pandas determine columns automatically
-        df = pd.read_csv(data_io, sep=r'\s+', header=None, engine='python', 
-                        skip_blank_lines=True, low_memory=False, 
-                        skipinitialspace=True, on_bad_lines='skip')
+        # Use Pandas read_csv for fast parsing. Handles comments (';') and whitespace separation.
+        # We use header=None and low_memory=False for robustness with large files/mixed types.
+        df = pd.read_csv(data_io, sep=r'\s+', header=None, comment=';', skip_blank_lines=True, low_memory=False)
 
         if not df.empty:
             # Assign column names based on SWMM standard definitions (simple and fast)
@@ -640,25 +528,9 @@ def process_section_block(current_section, section_block):
             return df
 
     except Exception as e:
-        # Try a simpler approach if pandas fails
-        try:
-            rows = []
-            for line in lines:
-                # Split by any whitespace and filter out empty strings
-                row = [item for item in line.split() if item]
-                if row:
-                    rows.append(row)
-            
-            if rows:
-                # Create DataFrame from the list of lists
-                df = pd.DataFrame(rows)
-                # Assign generic column names
-                df.columns = [f'Col_{j+1}' for j in range(df.shape[1])]
-                return df
-        except Exception as e2:
-            print(f"Error parsing section {current_section}: {e} (fallback also failed: {e2})")
-            return pd.DataFrame()
-            
+        # Log error and return empty DataFrame if parsing fails
+        print(f"Error parsing section {current_section}: {e}")
+        return pd.DataFrame()
     return pd.DataFrame()
 
 
@@ -807,7 +679,7 @@ def main():
     
     # Initialize session state
     if 'theme' not in st.session_state:
-        st.session_state.theme = "Gator Nation"
+        st.session_state.theme = "Professional Blue"
     if 'sections_data' not in st.session_state:
         st.session_state.sections_data = {}
     if 'selected_section' not in st.session_state:
@@ -822,110 +694,54 @@ def main():
 
     # Sidebar
     with st.sidebar:
-        # Fixed Gator Nation theme - no theme selector needed
-        st.session_state.theme = "Gator Nation"
-
+        st.markdown('<div class="sidebar-header"><h4>📁 File Upload</h4></div>', unsafe_allow_html=True)
         
         # File uploader
         uploaded_file = st.file_uploader(
-            "Choose a SWMM5 .inp file",
+            "Upload SWMM5 .inp file",
             type=['inp', 'txt'],
-            help="Upload a SWMM5 .inp file or text file (max 25MB)",
-            label_visibility="collapsed"
+            help="Upload a SWMM5 .inp file or text file (max 25MB)"
         )
-        
+
+        # Use example data button
+        if st.button("📝 Use Example Data", use_container_width=True):
+            st.session_state.sections_data = optimized_parse_inp(EXAMPLE_INP)
+            st.success("Example data loaded!")
+
         # Process uploaded file
         if uploaded_file is not None:
             validation = validate_uploaded_file(uploaded_file)
             
             if validation['is_valid']:
+                st.success(validation['message'])
+                
                 try:
-                    # Read file content with encoding fallback
-                    raw_content = uploaded_file.read()
-                    
-                    # Try multiple encodings in order of preference
-                    encodings_to_try = ['utf-8', 'latin-1', 'cp1252', 'iso-8859-1']
-                    content = None
-                    
-                    for encoding in encodings_to_try:
-                        try:
-                            content = raw_content.decode(encoding)
-                            break
-                        except UnicodeDecodeError:
-                            continue
-                    
-                    if content is None:
-                        # If all encodings fail, use utf-8 with error replacement
-                        content = raw_content.decode('utf-8', errors='replace')
-                        st.warning("⚠️ File contains some non-standard characters that were replaced. The file should still parse correctly.")
-                    
+                    # Read and parse file
+                    content = uploaded_file.read().decode('utf-8')
                     with st.spinner("Parsing SWMM5 file..."):
-                        parsed_data = optimized_parse_inp(content)
-                        st.session_state.sections_data = parsed_data
-                        st.session_state.data_source = "uploaded_file"  # Track data source
-                        st.session_state.uploaded_filename = uploaded_file.name  # Track filename
-                        
-                    # Force display immediately
-                    st.success(f"✅ File '{uploaded_file.name}' parsed successfully! Found {len(parsed_data)} sections.")
-                    
-                    # Immediately show sections without waiting for rerun
-                    if parsed_data:
-                        st.markdown(f"**📂 Sections from uploaded file '{uploaded_file.name}':**")
-                        sections_with_data = 0
-                        for section_name, df in parsed_data.items():
-                            if not df.empty and len(df) > 0:
-                                sections_with_data += 1
-                                st.write(f"• {section_name} ({len(df)} rows)")
-                        st.write(f"Found {sections_with_data} sections with data out of {len(parsed_data)} total sections.")
-                        
-                        # Clear any existing session state that might interfere
-                        if 'selected_section' in st.session_state:
-                            st.session_state.selected_section = None
-                    
-                    st.rerun()
+                        st.session_state.sections_data = optimized_parse_inp(content)
+                    st.success(f"✅ File parsed successfully! Found {len(st.session_state.sections_data)} sections.")
                     
                 except Exception as e:
                     st.error(f"Error reading file: {e}")
             else:
                 st.error(validation['message'])
 
-
-        # Simple upload status - show when file is uploaded
-        if st.session_state.get('sections_data'):
-            sections_count = len(st.session_state.sections_data)
-            non_empty_count = sum(1 for df in st.session_state.sections_data.values() if not df.empty)
+        # Section navigation
+        if st.session_state.sections_data:
+            st.markdown('<div class="sidebar-header"><h4>📊 Sections</h4></div>', unsafe_allow_html=True)
             
-            # Theme-styled success message
-            current_theme = THEMES.get(st.session_state.theme, THEMES["Gator Nation"])
-            success_style = f"""
-            <div style="
-                background: {current_theme['gradient']};
-                color: white;
-                padding: 10px 15px;
-                border-radius: 8px;
-                margin: 10px 0;
-                font-weight: bold;
-                border: 2px solid {current_theme['accent']};
-            ">
-                ✅ File processed: {sections_count} sections found, {non_empty_count} with data
-            </div>
-            """
-            st.markdown(success_style, unsafe_allow_html=True)
+            for section_name in st.session_state.sections_data.keys():
+                if st.button(f"📋 {section_name}", use_container_width=True):
+                    st.session_state.selected_section = section_name
 
         # Documentation button at the bottom
-        # Hidden - keep source code functionality without visible button
-        # if st.button("📄 Source Code & Documentation", use_container_width=True):
-        #     st.session_state.show_docs = not st.session_state.get('show_docs', False)
+        st.markdown('<div class="sidebar-header"><h4>📖 Information</h4></div>', unsafe_allow_html=True)
+        if st.button("📄 Source Code & Documentation", use_container_width=True):
+            st.session_state.show_docs = not st.session_state.get('show_docs', False)
 
-    # Main content area with theme-based mascot
-    if st.session_state.theme == "Oregon State University":
-        mascot = "🦫"  # Beaver mascot
-    elif st.session_state.theme == "Gator Nation":
-        mascot = "🐊"  # Gator mascot
-    else:
-        mascot = "🏗️"  # Default construction emoji
-    
-    st.markdown(f'<div class="main-header"><h2 style="color: #FFD700; font-weight: bold;">{mascot} SWMM5 Input File Explorer (Inspired by InfoSWMM)</h2></div>', unsafe_allow_html=True)
+    # Main content area
+    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2></div>', unsafe_allow_html=True)
 
     # Show documentation information if toggled
     if st.session_state.get('show_docs', False):
@@ -970,13 +786,29 @@ def main():
         """)
         st.markdown("---")
 
-    # Show data overview if sections exist, otherwise show welcome message
-    if st.session_state.get('sections_data') and len(st.session_state.sections_data) > 0:
-        # Show current data source
-        data_source = st.session_state.get('data_source', 'unknown')
-        filename = st.session_state.get('uploaded_filename', 'Unknown')
+    if not st.session_state.sections_data:
+        st.info("👆 Please upload a SWMM5 .inp file or use the example data to get started.")
         
-            
+        st.markdown("### 📖 About This Application")
+        st.markdown("""
+        This application provides an enhanced viewer for SWMM5 (Storm Water Management Model) .inp files with the following features:
+
+        - **🚀 Fast Parsing**: Optimized Pandas-based parser for large files
+        - **📊 Interactive Grids**: Enhanced data viewing with AgGrid
+        - **📈 Statistical Analysis**: Built-in tools for numeric data analysis
+        - **🎨 Multiple Themes**: Professional styling options
+        - **📁 File Validation**: Support for .inp and .txt files up to 25MB
+        
+        **SWMM5** refers to the Storm Water Management Model version 5, a free, open-source software tool developed by the U.S. Environmental Protection Agency (EPA) for simulating hydrology, hydraulics, and water quality in urban stormwater, wastewater, and combined sewer systems. It uses text-based input files with the .inp extension to define model components, such as subcatchments, junctions, conduits, pumps, and simulation options. These .inp files are structured into sections (e.g., [OPTIONS], [SUBCATCHMENTS], [CONDUITS]) with data organized in columns for parameters like area, slope, or flow rates.
+
+        A **"SWMM5 .inp File Viewer"** is a tool or application designed to open, parse, and display the contents of these .inp files in a user-friendly way, often breaking down the sections into readable tables, grids, or column-based views for easier inspection, editing, or analysis without running the full simulation.
+
+        The phrase **"(ala InfoSWMM)"** means "in the style of" or "similar to" InfoSWMM. InfoSWMM is a commercial GIS-integrated extension of SWMM5 (now part of Autodesk's portfolio after acquiring Innovyze), which provides a graphical user interface (GUI) for viewing and managing SWMM5 models. It allows users to visualize .inp file data in tabular formats, with features like column sorting, filtering, and mapping integration—making it more accessible than editing raw text files in a basic editor.
+
+        Overall, **"SWMM5 .inp File Viewer (ala InfoSWMM)"** describes a viewer app or feature that mimics InfoSWMM's intuitive, column-oriented display of SWMM5 input data, likely for tasks like reviewing model setups or extracting specific sections without needing the full InfoSWMM software. InfoSWMM is being retired by Autodesk due to the retirement of ArcMap by ESRI in 2026.
+        """)
+        
+    else:
         # Display section overview
         col1, col2, col3 = st.columns(3)
         
@@ -991,28 +823,18 @@ def main():
             non_empty_sections = sum(1 for df in st.session_state.sections_data.values() if not df.empty)
             st.metric("✅ Non-Empty Sections", non_empty_sections)
 
-        # Display selected section data or show clickable section boxes
-        if st.session_state.get('selected_section') and st.session_state.selected_section in st.session_state.sections_data:
+        # Display selected section or all sections
+        if st.session_state.selected_section and st.session_state.selected_section in st.session_state.sections_data:
             section_name = st.session_state.selected_section
             df = st.session_state.sections_data[section_name]
             
-            # Back button
-            if st.button("← Back to Section Overview", use_container_width=True):
-                st.session_state.selected_section = None
-                st.rerun()
-            
-            st.markdown("---")
-            
             if not df.empty:
-                # Display section header
-                st.markdown(f"### 📊 {section_name} Section ({len(df)} rows)")
-                
                 # Display section data with AgGrid
                 display_data_with_aggrid(df, section_name)
                 
                 # Statistical analysis section
                 st.markdown("---")
-                st.markdown("### 📈 Statistical Analysis & Graphs")
+                st.markdown("### 📊 Statistical Analysis")
                 
                 col1, col2, col3 = st.columns(3)
                 
@@ -1043,67 +865,20 @@ def main():
                 st.warning(f"Section '{section_name}' is empty or could not be parsed.")
                 
         else:
-            # Show clickable section boxes
-            st.markdown('<h3 style="color: #FFD700;">📂 Click on a section to view data, statistics, and graphs</h3>', unsafe_allow_html=True)
+            # Show overview of all sections
+            st.markdown("### 📋 Section Overview")
             
-            # Debug: Show count of sections to verify data exists
-            sections_with_data = [(name, df) for name, df in st.session_state.sections_data.items() if not df.empty and len(df) > 0]
-            st.write(f"Debug: Found {len(sections_with_data)} sections with data")
-            
-            if len(sections_with_data) > 0:
-                # Display sections in a grid (3 columns)
-                cols_per_row = 3
-                for i in range(0, len(sections_with_data), cols_per_row):
-                    cols = st.columns(cols_per_row)
-                    
-                    for j in range(cols_per_row):
-                        if i + j < len(sections_with_data):
-                            section_name, df = sections_with_data[i + j]
-                            
-                            with cols[j]:
-                                # Create a styled box button using theme colors
-                                current_theme = THEMES.get(st.session_state.theme, THEMES["Gator Nation"])
-                                button_style = f"""
-                                <div style="
-                                    background: {current_theme['gradient']};
-                                    border: 2px solid {current_theme['secondary']};
-                                    border-radius: 10px;
-                                    padding: 20px;
-                                    text-align: center;
-                                    margin: 10px 0;
-                                    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-                                    cursor: pointer;
-                                    transition: all 0.3s ease;
-                                ">
-                                    <h4 style="color: white; margin: 0 0 10px 0; font-weight: bold;">{section_name}</h4>
-                                    <p style="color: white; margin: 0; font-size: 16px;">{len(df)} rows</p>
-                                </div>
-                                """
-                                st.markdown(button_style, unsafe_allow_html=True)
-                                
-                                # Invisible button that covers the styled div
-                                if st.button(f"Select {section_name}", key=f"select_{section_name}", use_container_width=True):
-                                    st.session_state.selected_section = section_name
-                                    st.rerun()
-            else:
-                st.warning("No sections with data found. Please check your file format.")
-    
-    else:
-        # Show welcome message only when no data is loaded
-        st.info("👆 Please upload a SWMM5 .inp file to get started.")
-        
-        st.markdown("### 📖 About This Application")
-        st.markdown("""
-        This application provides an enhanced viewer for SWMM5 (Storm Water Management Model) .inp files with the following features:
-
-        - **🚀 Fast Parsing**: Optimized Pandas-based parser for large files
-        - **📊 Interactive Grids**: Enhanced data viewing with AgGrid
-        - **📈 Statistical Analysis**: Built-in tools for numeric data analysis
-        - **🎨 Gator Nation Theme**: Professional orange and blue styling
-        - **📁 File Validation**: Support for .inp and .txt files up to 25MB
-        
-        **SWMM5** refers to the Storm Water Management Model version 5, a free, open-source software tool developed by the U.S. Environmental Protection Agency (EPA) for simulating hydrology, hydraulics, and water quality in urban stormwater, wastewater, and combined sewer systems.
-        """)
+            for section_name, df in st.session_state.sections_data.items():
+                with st.expander(f"📊 {section_name} ({len(df)} rows)", expanded=False):
+                    if not df.empty:
+                        st.markdown(f"**Columns:** {', '.join(df.columns.tolist())}")
+                        st.dataframe(df.head(5), use_container_width=True)
+                        
+                        if st.button(f"View Full {section_name} Data", key=f"view_{section_name}"):
+                            st.session_state.selected_section = section_name
+                            st.rerun()
+                    else:
+                        st.warning("No data found in this section.")
 
 
 if __name__ == "__main__":
