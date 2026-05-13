@@ -741,7 +741,7 @@ def main():
             st.session_state.show_docs = not st.session_state.get('show_docs', False)
 
     # Main content area
-    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2></div>', unsafe_allow_html=True)
+    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2><p style="color: #FFD700; margin: 0; font-size: 0.9rem; text-align: center;">Last Updated: May 13, 2026</p></div>', unsafe_allow_html=True)
 
     # Show documentation information if toggled
     if st.session_state.get('show_docs', False):
