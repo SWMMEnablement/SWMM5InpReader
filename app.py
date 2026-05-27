@@ -694,6 +694,20 @@ def main():
 
     # Sidebar
     with st.sidebar:
+        st.markdown('<div class="sidebar-header"><h4>🎨 Theme Selection</h4></div>', unsafe_allow_html=True)
+        
+        # Theme selector
+        theme_choice = st.selectbox(
+            "Choose Theme:",
+            list(THEMES.keys()),
+            index=list(THEMES.keys()).index(st.session_state.theme),
+            key="theme_selector"
+        )
+        
+        if theme_choice != st.session_state.theme:
+            st.session_state.theme = theme_choice
+            st.rerun()
+
         st.markdown('<div class="sidebar-header"><h4>📁 File Upload</h4></div>', unsafe_allow_html=True)
         
         # File uploader
@@ -741,7 +755,7 @@ def main():
             st.session_state.show_docs = not st.session_state.get('show_docs', False)
 
     # Main content area
-    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2><p style="color: #FFD700; margin: 0; font-size: 0.9rem; text-align: center;">Last Updated: May 13, 2026</p></div>', unsafe_allow_html=True)
+    st.markdown('<div class="main-header"><h2>🏗️ SWMM5 .inp File Viewer (ala InfoSWMM)</h2></div>', unsafe_allow_html=True)
 
     # Show documentation information if toggled
     if st.session_state.get('show_docs', False):
